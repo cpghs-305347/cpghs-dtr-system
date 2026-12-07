@@ -207,67 +207,82 @@
       font-size: 0.82rem;
     }
 
-    /* ================= EXACT TEMPLATE.XLSX PRINT SHEET ================= */
+    /* ================= HALF-A4 LENGTHWISE FIT & BLACK BORDER ================= */
+    .dtr-sheet-wrapper {
+      background: #fff;
+      width: 210mm;
+      min-height: 148.5mm; /* Half A4 lengthwise height */
+      max-height: 297mm;
+      padding: 4mm 5mm;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.14);
+      font-family: Arial, Helvetica, sans-serif;
+      color: #000;
+    }
+
     .dtr-print-page {
       background: #fff;
-      width: 215.9mm;
-      min-height: 279.4mm;
-      padding: 8mm 10mm;
+      width: 100%;
+      min-height: 140mm;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12mm;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.12);
-      font-family: Arial, Helvetica, sans-serif;
+      gap: 6mm;
       color: #000;
     }
 
     .cs-form {
       width: 100%;
-      font-size: 9.5px;
-      line-height: 1.2;
+      height: 100%;
+      border: 1.5px solid #000; /* Crisp solid black border around the DTR portion */
+      padding: 4.5mm 5.5mm;
+      font-size: 8.6px;
+      line-height: 1.14;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #fff;
     }
     .cs-header-num {
-      font-size: 8.5px;
+      font-size: 7.8px;
       font-style: italic;
-      margin-bottom: 2px;
+      margin-bottom: 1px;
     }
     .cs-title {
       text-align: center;
       font-weight: bold;
-      font-size: 12px;
+      font-size: 10.8px;
       letter-spacing: 0.5px;
-      margin-bottom: 8px;
+      margin-bottom: 5px;
     }
     .cs-name-box {
       text-align: center;
       font-weight: bold;
-      font-size: 11px;
+      font-size: 10px;
       border-bottom: 1px solid #000;
-      padding-bottom: 2px;
-      margin: 0 12px 2px;
+      padding-bottom: 1.5px;
+      margin: 0 10px 1.5px;
       text-transform: uppercase;
     }
     .cs-name-sub {
       text-align: center;
-      font-size: 8px;
+      font-size: 7.2px;
       font-style: italic;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
     .cs-meta-table {
       width: 100%;
       border-collapse: collapse;
-      margin-bottom: 5px;
-      font-size: 8.5px;
+      margin-bottom: 4px;
+      font-size: 7.8px;
     }
     .cs-meta-table td {
-      padding: 1px 2px;
+      padding: 0.8px 2px;
       vertical-align: top;
     }
     .underline-val {
       border-bottom: 1px solid #000;
       font-weight: bold;
       display: inline-block;
-      min-width: 110px;
+      min-width: 105px;
       text-align: center;
     }
 
@@ -279,15 +294,15 @@
     .dtr-grid th, .dtr-grid td {
       border: 1px solid #000;
       text-align: center;
-      height: 14.2px;
+      height: 11.4px;
       padding: 0 1px;
-      font-size: 8.5px;
+      font-size: 7.6px;
       overflow: hidden;
       white-space: nowrap;
     }
     .dtr-grid th {
       font-weight: bold;
-      font-size: 8px;
+      font-size: 7.3px;
       background: #fff;
     }
     .dtr-day-col { width: 9%; font-weight: bold; }
@@ -296,8 +311,8 @@
 
     .special-day-cell {
       font-weight: bold;
-      font-size: 8px;
-      letter-spacing: 0.4px;
+      font-size: 7.2px;
+      letter-spacing: 0.3px;
     }
     .x-cell {
       font-weight: bold;
@@ -305,112 +320,106 @@
     }
     .total-row td {
       font-weight: bold;
-      height: 16px;
+      height: 13px;
     }
 
     .certify-text {
-      font-size: 8px;
+      font-size: 7.2px;
       text-align: justify;
-      margin-top: 6px;
-      line-height: 1.25;
-      text-indent: 18px;
+      margin-top: 4px;
+      line-height: 1.18;
+      text-indent: 14px;
     }
     .sig-line {
       border-bottom: 1px solid #000;
-      margin: 18px 20px 2px;
+      margin: 12px 18px 1.5px;
       text-align: center;
       font-weight: bold;
-      font-size: 9.5px;
+      font-size: 8.6px;
     }
     .sig-sub {
       text-align: center;
-      font-size: 8px;
+      font-size: 7.2px;
     }
     .verified-label {
-      font-size: 8px;
-      margin-top: 6px;
+      font-size: 7.2px;
+      margin-top: 4px;
     }
     .principal-name {
       text-align: center;
       font-weight: bold;
-      font-size: 9.5px;
-      margin-top: 14px;
+      font-size: 8.6px;
+      margin-top: 10px;
       border-bottom: 1px solid #000;
-      margin-left: 28px;
-      margin-right: 28px;
+      margin-left: 24px;
+      margin-right: 24px;
     }
     .principal-title {
       text-align: center;
-      font-size: 8.5px;
+      font-size: 7.6px;
       font-style: italic;
     }
 
-
-    /* ================= BACK PORTION IMAGE SHEET (CS FORM NO. 48) ================= */
-    .dtr-back-sheet {
-      background: #fff;
-      width: 210mm;
-      height: 297mm;
-      padding: 6mm 7mm;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.14);
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 9mm;
-      overflow: hidden;
-    }
-    .dtr-back-copy {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: stretch;
-      justify-content: center;
-      overflow: hidden;
-    }
-    .dtr-back-copy img {
-      width: 100%;
-      height: 100%;
-      object-fit: fill;
-      display: block;
-    }
-
+    /* ================= PRINT MEDIA QUERIES (STRICT BORDER-ONLY, NO FOOTNOTES) ================= */
     @media print {
-      .dtr-back-sheet {
-        box-shadow: none;
+      html, body {
         width: 210mm;
-        height: 297mm;
-        padding: 4mm 5mm;
-        margin: 0 auto;
-        page-break-before: always;
-        break-before: page;
-        page-break-after: auto;
-        break-after: auto;
+        height: 148.5mm;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #fff !important;
+        overflow: hidden !important;
+      }
+      .no-print, footer, .dev-footer, .dashboard-wrapper {
+        display: none !important;
+        visibility: hidden !important;
+      }
+      .preview-container {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #fff !important;
+        border: none !important;
+        box-shadow: none !important;
+        display: block !important;
+        width: 210mm !important;
+        height: 148.5mm !important;
+        overflow: hidden !important;
+      }
+      .preview-container > *:not(.dtr-sheet-wrapper) {
+        display: none !important;
       }
       .dtr-sheet-wrapper {
-        page-break-after: always;
-        break-after: page;
-      }
-    }
-
-    /* ================= PRINT MEDIA QUERIES ================= */
-    @media print {
-      body { background: #fff; }
-      .no-print { display: none !important; }
-      .preview-container {
-        margin: 0;
-        padding: 0;
-        background: #fff;
-        display: block;
+        box-shadow: none !important;
+        border: none !important;
+        width: 210mm !important;
+        height: 148.5mm !important; /* Half A4 lengthwise */
+        min-height: 0 !important;
+        max-height: 148.5mm !important;
+        padding: 3mm 4mm !important;
+        margin: 0 !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+        page-break-after: avoid !important;
+        break-after: avoid !important;
+        overflow: hidden !important;
       }
       .dtr-print-page {
-        box-shadow: none;
-        width: 100%;
-        padding: 0;
-        margin: 0;
-        page-break-after: avoid;
+        width: 100% !important;
+        height: 100% !important;
+        min-height: 0 !important;
+        gap: 4mm !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .cs-form {
+        border: 1.5px solid #000 !important;
+        box-shadow: none !important;
+        height: 100% !important;
       }
       @page {
-        size: letter portrait;
-        margin: 8mm;
+        size: 210mm 148.5mm;
+        margin: 0mm;
       }
     }
   </style>
@@ -535,7 +544,1012 @@
  * Extracted directly from all 39 worksheets in DTR.xlsx
  */
 const PERSONNEL_MASTER = [
-  { dtrName: "LEILANIE A. ENGALAN", rawName: "LEILANIE A. ENGALAN", dept: "Faculty", role: "Teacher", officialHours: ["7:00am to 4:00pm"], regDays: "MONDAY - FRIDAY", hasNoonBreak: true, rules: { default: { start: "07:00", end: "16:00" } } },
+  { dtrName: "JULIE T. NANALE", rawName: "Julie T. Nanale", dept: "Admin.", role: "Non-Teaching", officialHours: ["8:00am to 5:00pm"], regDays: "MONDAY - FRIDAY", hasNoonBreak: true, rules: { default: { start: "08:00", end: "17:00" } } },
+  { dtrName: "JAMES L. DIARESCO", rawName: "James L. Diaresco", dept: "Admin.", role: "Non-Teaching", officialHours: ["8:00am to 5:00pm"], regDays: "MONDAY - FRIDAY", hasNoonBreak: true, rules: { default: { start: "08:00", end: "17:00" } } },
+  { dtrName: "GERALDINE N. CUTLER", rawName: "Geraldine N. Cutler", dept: "Admin.", role: "Non-Teaching", officialHours: ["7:00am to 6:00pm", "WORK-WEEK ARRANGEMENT"], regDays: "MONDAY - THURSDAY", hasNoonBreak: true, rules: { default: { start: "07:00", end: "18:00" } } },
+  { dtrName: "JOSEPHINE R. GUEVARA", rawName: "JOSEPHINE R. GUEVARA", dept: "Admin.", role: "Non-Teaching", officialHours: ["7:00am to 4:00pm"], regDays: "MONDAY - FRIDAY", hasNoonBreak: true, rules: { default: { start: "07:00", end: "16:00" } } },
+  { dtrName: "CONSORCIA D. ARCANGEL", rawName: "CONSORCIA D. ARCANGEL", dept: "Admin.", role: "Non-Teaching", officialHours: ["7:00am to 6:00pm", "WORK-WEEK ARRANGEMENT"], regDays: "MONDAY - THURSDAY", hasNoonBreak: true, rules: { default: { start: "07:00", end: "18:00" } } },
+  { dtrName: "RIZA SILVALLANA", rawName: "Riza L. Silvallana", dept: "Admin.", role: "Non-Teaching", officialHours: ["7:00am to 6:00pm", "WORK-WEEK ARRANGEMENT"], regDays: "MON-WED, FRIDAY", hasNoonBreak: true, rules: { default: { start: "07:00", end: "18:00" } } },
+  { dtrName: "DESIREE T. CASTILLO", rawName: "Desiree T. Castillo", dept: "Admin.", role: "Non-Teaching", officialHours: ["8:00am to 5:00pm"], regDays: "MONDAY - FRIDAY", hasNoonBreak: true, rules: { default: { start: "08:00", end: "17:00" } } },
+  { dtrName: "TERESITA C. SACUROM", rawName: "TERESITA  A. SACUROM", dept: "Filipino", role: "Teacher", officialHours: ["7:00am to 3:30pm"], regDays: "MONDAY - FRIDAY", hasNoonBreak: false, rules: { default: { start: "07:00", end: "15:30" } } },
+  { dtrName: "LYN B. DELA CRUZ", rawName: "Lyn B. Dela Cruz", dept: "Filipino", role: "Teacher", officialHours: ["7:00am to 2:30pm"], regDays: "MONDAY - FRIDAY", hasNoonBreak: false, rules: { default: { start: "07:00", end: "14:30" } } },
+  { dtrName: "ARLENE T. CUNANAN", rawName: "Arlene T. Cunanan", dept: "Filipino", role: "Teacher", officialHours: ["7:00am to 3:00pm", "7:00am to 2:30pm"], regDays: "MONDAY", hasNoonBreak: false, rules: { 1: { start: "07:00", end: "15:00" }, default: { start: "07:00", end: "14:30" } } },
+  { dtrName: "GINA A. MARGALLO", rawName: "Gina  A. Margallo", dept: "Filipino", role: "Teacher", officialHours: ["7:00am to 2:30pm", "8:00am to 3:30pm"], regDays: "MONDAY", hasNoonBreak: false, rules: { 1: { start: "07:00", end: "14:30" }, default: { start: "08:00", end: "15:30" } } },
+  { dtrName: "HOMER T. PEÑAFLOR II", rawName: "Homer T. Peñaflor", dept: "English", role: "Teacher", officialHours: ["8:00am to 3:30pm"], regDays: "MONDAY - FRIDAY", hasNoonBreak: false, rules: { default: { start: "08:00", end: "15:30" } } },
+  { dtrName: "JUSTINE L. GARCIA", rawName: "Justine L. Garcia", dept: "English", role: "Teacher", officialHours: ["7:00am to 1:30pm", "7:00am to 2:30pm"], regDays: "MON/TUE/THU/FRI", hasNoonBreak: false, rules: { 3: { start: "07:00", end: "14:30" }, default: { start: "07:00", end: "13:30" } } },
+  { dtrName: "HELEN S. ORIS", rawName: "Helen S. Oris", dept: "English", role: "Teacher", officialHours: ["8:00am to 3:30pm"], regDays: "MONDAY - FRIDAY", hasNoonBreak: false, rules: { default: { start: "08:00", end: "15:30" } } },
+  { dtrName: "JUDY B. LITA", rawName: "Judy B. Lita", dept: "English", role: "Teacher", officialHours: ["7:00am to 3:00pm", "9:00am to 3:30pm"], regDays: "MONDAY", hasNoonBreak: false, rules: { 1: { start: "07:00", end: "15:00" }, default: { start: "09:00", end: "15:30" } } },
+  { dtrName: "AGNES M. SANTIAGO", rawName: "Agnes M. Santiago", dept: "English", role: "Teacher", officialHours: ["7:00am to 1:30pm"], regDays: "MONDAY - FRIDAY", hasNoonBreak: false, rules: { default: { start: "07:00", end: "13:30" } } },
+  { dtrName: "LALAINE S. LUSTICA", rawName: "Lalaine S. Lustica", dept: "English", role: "Teacher", officialHours: ["9:00am to 3:30pm", "8:00am to 2:30pm"], regDays: "MON - THU", hasNoonBreak: false, rules: { 5: { start: "08:00", end: "14:30" }, default: { start: "09:00", end: "15:30" } } },
+  { dtrName: "MARK ANTHONY D. RAFAEL", rawName: "Mark Anthony D. Rafael", dept: "MAPEH", role: "Teacher", officialHours: ["8:00am to 3:30pm"], regDays: "MONDAY - FRIDAY", hasNoonBreak: false, rules: { default: { start: "08:00", end: "15:30" } } },
+  { dtrName: "ANGELICA AMOR M. ABE", rawName: "Angelica Amor M. Abe", dept: "Math", role: "Teacher", officialHours: ["7:00am to 2:30pm", "9:00am to 3:30pm", "8:00am to 2:30pm"], regDays: "MONDAY", hasNoonBreak: true, rules: { 1: { start: "07:00", end: "14:30" }, 2: { start: "09:00", end: "15:30" }, default: { start: "08:00", end: "14:30" } } },
+  { dtrName: "JUNALYN L. SISTONA", rawName: "JUNALYN A. LASALA", dept: "MAPEH", role: "Teacher", officialHours: ["7:00am to 2:30pm", "8:00am to 2:30pm"], regDays: "MONDAY", hasNoonBreak: true, rules: { 1: { start: "07:00", end: "14:30" }, default: { start: "08:00", end: "14:30" } } },
+  { dtrName: "ALFRED B. SOLAJES", rawName: "Alfred B. Solajes", dept: "Science", role: "Teacher", officialHours: ["8:00am to 2:30pm", "7:00am to 1:30pm"], regDays: "MON/TUES/WED", hasNoonBreak: false, rules: { 1: { start: "08:00", end: "14:30" }, 2: { start: "08:00", end: "14:30" }, 3: { start: "08:00", end: "14:30" }, default: { start: "07:00", end: "13:30" } } },
+  { dtrName: "AIZA MAE M. LAFORTEZA", rawName: "Aiza Mae M. Laforteza", dept: "MAPEH", role: "Teacher", officialHours: ["7:00am to 2:30pm", "8:00am to 2:30pm"], regDays: "MONDAY", hasNoonBreak: false, rules: { 1: { start: "07:00", end: "14:30" }, default: { start: "08:00", end: "14:30" } } },
+  { dtrName: "ANANIA T. MIRANDA", rawName: "Anania T. Miranda", dept: "Math", role: "Teacher", officialHours: ["7:00am to 2:30pm", "7:00am to 1:30pm", "7:00am to 2:30pm"], regDays: "MON - TUES", hasNoonBreak: true, rules: { 3: { start: "07:00", end: "13:30" }, 4: { start: "07:00", end: "13:30" }, default: { start: "07:00", end: "14:30" } } },
+  { dtrName: "CHERRY A. FERRER", rawName: "Cherry A. Ferrer", dept: "MAPEH", role: "Teacher", officialHours: ["9:00am to 3:30pm", "8:00am to 2:30pm"], regDays: "MON/TUE/THU/FRI", hasNoonBreak: false, rules: { 3: { start: "08:00", end: "14:30" }, default: { start: "09:00", end: "15:30" } } },
+  { dtrName: "JOHN ARVIN S. ARENDAIN", rawName: "John Arvin S. Arendain", dept: "Math", role: "Teacher", officialHours: ["7:00am to 1:30pm"], regDays: "MONDAY - FRIDAY", hasNoonBreak: false, rules: { default: { start: "07:00", end: "13:30" } } },
+  { dtrName: "JOSELITO D. FADRIGORE", rawName: "Joselito D. Fadrigore", dept: "TLE", role: "Teacher", officialHours: ["7:00am to 1:30pm"], regDays: "MONDAY - FRIDAY", hasNoonBreak: false, rules: { default: { start: "07:00", end: "13:30" } } },
+  { dtrName: "MARY ANN C. RUIZ", rawName: "Mary Ann C. Ruiz", dept: "AP", role: "Teacher", officialHours: ["7:00am to 1:30pm", "7:00am to 2:30pm"], regDays: "MON - THURS", hasNoonBreak: false, rules: { 5: { start: "07:00", end: "14:30" }, default: { start: "07:00", end: "13:30" } } },
+  { dtrName: "MARY CRIS C. ABAD", rawName: "Mary Cris C. Abad", dept: "AP", role: "Teacher", officialHours: ["7:00am to 2:30pm", "7:00am to 1:30pm"], regDays: "MON - TUES", hasNoonBreak: false, rules: { 1: { start: "07:00", end: "14:30" }, 2: { start: "07:00", end: "14:30" }, default: { start: "07:00", end: "13:30" } } },
+  { dtrName: "RHYAN B. LORESCO", rawName: "Rhyan B. Loresco", dept: "TLE", role: "Teacher", officialHours: ["7:00am to 1:30pm"], regDays: "MONDAY - FRIDAY", hasNoonBreak: false, rules: { default: { start: "07:00", end: "13:30" } } },
+  { dtrName: "EARL N. CARESOSA", rawName: "Earl N. Caresosa", dept: "ESP", role: "Teacher", officialHours: ["7:00am to 2:30pm"], regDays: "MONDAY - FRIDAY", hasNoonBreak: false, rules: { default: { start: "07:00", end: "14:30" } } },
+  { dtrName: "JAIME C. LARIOSA JR.", rawName: "Jaime C. Lariosa Jr.", dept: "AP", role: "Teacher", officialHours: ["8:00am to 2:30pm"], regDays: "MONDAY - FRIDAY", hasNoonBreak: false, rules: { default: { start: "08:00", end: "14:30" } } },
+  { dtrName: "SYLVETH C. BOLIVAR", rawName: "Sylveth C. Bolivar", dept: "Science", role: "Teacher", officialHours: ["7:00am to 2:30pm", "7:00am to 1:30pm"], regDays: "MONDAY", hasNoonBreak: false, rules: { 1: { start: "07:00", end: "14:30" }, default: { start: "07:00", end: "13:30" } } },
+  { dtrName: "EUCLID D. TORRE", rawName: "Euclid D. Torre", dept: "Math", role: "Teacher", officialHours: ["8:00am to 3:30pm", "7:00am to 1:30pm"], regDays: "T/W/TH/F", hasNoonBreak: true, rules: { 1: { start: "07:00", end: "13:30" }, default: { start: "08:00", end: "15:30" } } },
+  { dtrName: "MARICHRIS B. MORALES", rawName: "Marichris B. Morales", dept: "TLE", role: "Teacher", officialHours: ["7:00am to 2:30pm"], regDays: "MONDAY - FRIDAY", hasNoonBreak: false, rules: { default: { start: "07:00", end: "14:30" } } },
+  { dtrName: "MA. APRIL G. BONDAD", rawName: "Ma. April G. Bondad", dept: "TLE", role: "Teacher", officialHours: ["7:00am to 1:30pm"], regDays: "MONDAY - FRIDAY", hasNoonBreak: false, rules: { default: { start: "07:00", end: "13:30" } } },
+  { dtrName: "LEA C. JUADIONG", rawName: "Lea C. Juadiong", dept: "Science", role: "Teacher", officialHours: ["7:00am to 1:30pm"], regDays: "MONDAY - FRIDAY", hasNoonBreak: false, rules: { default: { start: "07:00", end: "13:30" } } },
+  { dtrName: "MARICRIS M. ARATAN", rawName: "MARICRIS M. ARATAN", dept: "Faculty", role: "Teacher", officialHours: ["7:00am to 2:30pm"], regDays: "MONDAY - FRIDAY", hasNoonBreak: false, rules: { default: { start: "07:00", end: "14:30" } } },
+  { dtrName: "AGNES G. TAN", rawName: "Agnes G. Tan", dept: "AP", role: "Teacher", officialHours: ["7:00am to 1:30pm"], regDays: "MONDAY - FRIDAY", hasNoonBreak: false, rules: { default: { start: "07:00", end: "13:30" } } }
+];
+
+const STORAGE_KEY_BLOB = "DTR_ENCRYPTED_BIOMETRIC_BLOB";
+const STORAGE_KEY_HASH = "DTR_ADMIN_PIN_HASH";
+
+let decryptedBiometricMap = null;
+
+window.addEventListener("DOMContentLoaded", () => {
+  populatePersonnelDropdown();
+  const savedUrl = localStorage.getItem("DTR_GAS_URL");
+  if (savedUrl) document.getElementById("gasUrl").value = savedUrl;
+});
+
+function populatePersonnelDropdown() {
+  const roleFilter = document.getElementById("roleFilter").value;
+  const select = document.getElementById("personnelSelect");
+  select.innerHTML = "";
+
+  const filtered = PERSONNEL_MASTER.filter(p => roleFilter === "ALL" || p.role === roleFilter);
+  filtered.forEach(p => {
+    const opt = document.createElement("option");
+    opt.value = p.dtrName;
+    opt.textContent = `${p.dtrName} — [${p.role} | ${p.dept}]`;
+    select.appendChild(opt);
+  });
+
+  if (decryptedBiometricMap) renderSelectedDTR();
+}
+
+function validatePin() {
+  const pin = document.getElementById("adminPin").value.trim();
+  if (!/^\d{4}$/.test(pin)) {
+    alert("Please enter a valid 4-digit numeric PIN (e.g., 1234).");
+    return null;
+  }
+  return pin;
+}
+
+function processAndEncryptUpload() {
+  const fileInput = document.getElementById("biometricFile");
+  const pin = validatePin();
+  if (!pin) return;
+
+  if (!fileInput.files || !fileInput.files[0]) {
+    alert("Please choose the RAW Biometric Data.xlsx file first.");
+    return;
+  }
+
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const data = new Uint8Array(e.target.result);
+      const workbook = XLSX.read(data, { type: "array" });
+      const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+      const rows = XLSX.utils.sheet_to_json(firstSheet, { header: 1, defval: null });
+
+      const parsed = parseRawBiometricRows(rows);
+      const jsonStr = JSON.stringify(parsed);
+
+      const encrypted = CryptoJS.AES.encrypt(jsonStr, pin).toString();
+      const pinHash = CryptoJS.SHA256(pin).toString();
+
+      localStorage.setItem(STORAGE_KEY_BLOB, encrypted);
+      localStorage.setItem(STORAGE_KEY_HASH, pinHash);
+
+      decryptedBiometricMap = parsed;
+      setUnlockedState(true);
+      renderSelectedDTR();
+      alert("Biometric data encrypted with your 4-digit PIN and loaded successfully!");
+    } catch (err) {
+      console.error(err);
+      alert("Error reading Excel file: " + err.message);
+    }
+  };
+  reader.readAsArrayBuffer(fileInput.files[0]);
+}
+
+function parseRawBiometricRows(rows) {
+  const result = {};
+  let currentStaff = null;
+
+  for (let i = 1; i < rows.length; i++) {
+    const r = rows[i];
+    if (!r || r.length < 4) continue;
+
+    const nameCell = r[2] ? String(r[2]).trim() : "";
+    const dateCell = r[3] ? String(r[3]).trim() : "";
+    const punch1 = r[4] ? String(r[4]).trim() : null;
+    const punch2 = r[5] ? String(r[5]).trim() : null;
+
+    if (nameCell && nameCell !== "..") {
+      currentStaff = nameCell.toUpperCase();
+      if (!result[currentStaff]) {
+        result[currentStaff] = { year: 2026, month: 11, days: {} };
+      }
+    }
+
+    if (currentStaff && dateCell) {
+      const match = dateCell.match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (match) {
+        const year = parseInt(match[1], 10);
+        const month = parseInt(match[2], 10);
+        const day = parseInt(match[3], 10);
+        result[currentStaff].year = year;
+        result[currentStaff].month = month;
+        result[currentStaff].days[day] = {
+          p1: normalizeTimeStr(punch1),
+          p2: normalizeTimeStr(punch2)
+        };
+      }
+    }
+  }
+  return result;
+}
+
+function normalizeTimeStr(val) {
+  if (!val) return null;
+  const clean = String(val).replace(/_x001C_/g, "").trim();
+  const m = clean.match(/^(\d{1,2}):(\d{2})/);
+  if (!m) return null;
+  return `${m[1].padStart(2, "0")}:${m[2]}`;
+}
+
+function unlockWithPin() {
+  const pin = validatePin();
+  if (!pin) return;
+
+  const encrypted = localStorage.getItem(STORAGE_KEY_BLOB);
+  const storedHash = localStorage.getItem(STORAGE_KEY_HASH);
+
+  if (!encrypted || !storedHash) {
+    alert("No encrypted biometric data found locally. Please upload the Excel file or pull from Google Sheets.");
+    return;
+  }
+
+  if (CryptoJS.SHA256(pin).toString() !== storedHash) {
+    alert("Incorrect 4-digit PIN. Access denied.");
+    return;
+  }
+
+  const bytes = CryptoJS.AES.decrypt(encrypted, pin);
+  decryptedBiometricMap = JSON.parse(bytes.toString(CryptoJS.enc.Utf8));
+  setUnlockedState(true);
+  renderSelectedDTR();
+}
+
+function setUnlockedState(unlocked) {
+  const badge = document.getElementById("lockStatusBadge");
+  if (unlocked) {
+    badge.textContent = "UNLOCKED (AES-256 Protected)";
+    badge.classList.add("unlocked");
+  } else {
+    badge.textContent = "LOCKED (Enter 4-Digit PIN)";
+    badge.classList.remove("unlocked");
+  }
+}
+
+async function syncToGoogleSheets() {
+  const url = document.getElementById("gasUrl").value.trim();
+  const pin = validatePin();
+  const encrypted = localStorage.getItem(STORAGE_KEY_BLOB);
+  if (!url || !pin || !encrypted) {
+    alert("Ensure Web App URL, 4-digit PIN, and encrypted biometric data are ready.");
+    return;
+  }
+  localStorage.setItem("DTR_GAS_URL", url);
+
+  const res = await fetch(url, {
+    method: "POST",
+    body: JSON.stringify({
+      action: "uploadEncryptedData",
+      monthLabel: document.getElementById("periodLabel").value,
+      pinHash: CryptoJS.SHA256(pin).toString(),
+      encryptedBlob: encrypted
+    })
+  });
+  const json = await res.json();
+  alert(json.success ? "Encrypted DTR dataset synced to Google Sheets!" : ("Error: " + json.error));
+}
+
+async function fetchFromGoogleSheets() {
+  const url = document.getElementById("gasUrl").value.trim();
+  const pin = validatePin();
+  if (!url || !pin) {
+    alert("Enter your Google Apps Script Web App URL and 4-digit PIN.");
+    return;
+  }
+  localStorage.setItem("DTR_GAS_URL", url);
+
+  const res = await fetch(url, {
+    method: "POST",
+    body: JSON.stringify({
+      action: "fetchEncryptedData",
+      pinHash: CryptoJS.SHA256(pin).toString()
+    })
+  });
+  const json = await res.json();
+  if (!json.success) {
+    alert("Sync failed: " + json.error);
+    return;
+  }
+
+  localStorage.setItem(STORAGE_KEY_BLOB, json.encryptedBlob);
+  localStorage.setItem(STORAGE_KEY_HASH, CryptoJS.SHA256(pin).toString());
+  document.getElementById("periodLabel").value = json.monthLabel || "NOVEMBER  1-30, 2026";
+  unlockWithPin();
+}
+
+function findBiometricRecord(person) {
+  if (!decryptedBiometricMap) return null;
+  const exact = decryptedBiometricMap[person.rawName.toUpperCase()] || decryptedBiometricMap[person.dtrName.toUpperCase()];
+  if (exact) return exact;
+
+  const targetTokens = person.dtrName.toUpperCase().replace(/\./g, "").split(/\s+/).filter(t => t.length > 1);
+  for (const [key, val] of Object.entries(decryptedBiometricMap)) {
+    const keyTokens = key.replace(/\./g, "").split(/\s+/).filter(t => t.length > 1);
+    const overlap = targetTokens.filter(t => keyTokens.includes(t));
+    if (overlap.length >= 2) return val;
+  }
+  return null;
+}
+
+function parseSpecialRemarks() {
+  const raw = document.getElementById("specialRemarksInput").value;
+  const map = {};
+  raw.split(",").forEach(pair => {
+    const [d, label] = pair.split(":");
+    if (d && label) map[parseInt(d.trim(), 10)] = label.trim().toUpperCase();
+  });
+  return map;
+}
+
+function timeToMinutes(hhmm) {
+  if (!hhmm) return null;
+  const [h, m] = hhmm.split(":").map(Number);
+  return h * 60 + m;
+}
+
+function renderSelectedDTR() {
+  const viewport = document.getElementById("previewViewport");
+  if (!decryptedBiometricMap) return;
+
+  const selectedName = document.getElementById("personnelSelect").value;
+  const person = PERSONNEL_MASTER.find(p => p.dtrName === selectedName) || PERSONNEL_MASTER[0];
+  const bioRecord = findBiometricRecord(person);
+  const periodText = document.getElementById("periodLabel").value;
+  const specialRemarks = parseSpecialRemarks();
+
+  document.getElementById("personnelMetaBox").innerHTML = `
+    <strong>${person.dtrName}</strong> (${person.role} — ${person.dept})<br/>
+    <strong>Official Hours:</strong> ${person.officialHours.join(" / ")}<br/>
+    <strong>Reg. Days:</strong> ${person.regDays} &nbsp;|&nbsp;
+    <strong>12:00 / 1:00 Noon Break:</strong> ${person.hasNoonBreak ? "YES (Included)" : "NO (Blank)"}
+  `;
+
+  const year = bioRecord ? bioRecord.year : 2026;
+  const month = bioRecord ? bioRecord.month : 11;
+  const daysInMonth = new Date(year, month, 0).getDate();
+
+  let tableRowsHtml = "";
+
+  for (let day = 1; day <= 31; day++) {
+    if (day > daysInMonth) {
+      tableRowsHtml += `
+        <tr>
+          <td class="dtr-day-col">${day}</td>
+          <td class="x-cell">X</td>
+          <td class="x-cell">X</td>
+          <td class="x-cell">X</td>
+          <td class="x-cell">X</td>
+          <td class="x-cell">X</td>
+          <td class="x-cell">X</td>
+        </tr>`;
+      continue;
+    }
+
+    const dateObj = new Date(year, month - 1, day);
+    const dow = dateObj.getDay();
+
+    if (dow === 0 || dow === 6) {
+      const dayName = dow === 0 ? "SUNDAY" : "SATURDAY";
+      tableRowsHtml += `
+        <tr>
+          <td class="dtr-day-col">${day}</td>
+          <td></td>
+          <td colspan="2" class="special-day-cell">${dayName}</td>
+          <td></td>
+          <td></td>
+          <td></td>
+        </tr>`;
+      continue;
+    }
+
+    if (specialRemarks[day]) {
+      tableRowsHtml += `
+        <tr>
+          <td class="dtr-day-col">${day}</td>
+          <td></td>
+          <td colspan="2" class="special-day-cell">${specialRemarks[day]}</td>
+          <td></td>
+          <td></td>
+          <td></td>
+        </tr>`;
+      continue;
+    }
+
+    const punch = bioRecord && bioRecord.days[day] ? bioRecord.days[day] : { p1: null, p2: null };
+    const dayRule = person.rules[dow] || person.rules.default;
+
+    let amArrival = "";
+    let amDeparture = "";
+    let pmArrival = "";
+    let pmDeparture = "";
+
+    if (punch.p1) {
+      const p1Min = timeToMinutes(punch.p1);
+      const offStartMin = timeToMinutes(dayRule.start);
+      amArrival = (p1Min !== null && offStartMin !== null && p1Min > offStartMin)
+        ? dayRule.start
+        : punch.p1;
+
+      if (person.hasNoonBreak) {
+        amDeparture = "12:00";
+        pmArrival = "01:00";
+      }
+    }
+
+    if (punch.p2) {
+      pmDeparture = punch.p2;
+    }
+
+    tableRowsHtml += `
+      <tr>
+        <td class="dtr-day-col">${day}</td>
+        <td>${amArrival}</td>
+        <td>${amDeparture}</td>
+        <td>${pmArrival}</td>
+        <td>${pmDeparture}</td>
+        <td></td>
+        <td></td>
+      </tr>`;
+  }
+
+  const singleFormHtml = `
+    <div class="cs-form">
+      <div class="cs-header-num">CIVIL SERVICE FORM No. 48</div>
+      <div class="cs-title">DAILY TIME RECORD</div>
+
+      <div class="cs-name-box">${person.dtrName}</div>
+      <div class="cs-name-sub">(Name)</div>
+
+      <table class="cs-meta-table">
+        <tr>
+          <td style="width: 34%;">For the month of</td>
+          <td colspan="2"><span class="underline-val">${periodText}</span></td>
+        </tr>
+        <tr>
+          <td>Official hours</td>
+          <td style="width: 34%; font-weight: bold;">${person.officialHours[0] || ""}</td>
+          <td style="width: 32%;">Reg. Days <span style="font-weight:bold; text-decoration:underline;">${person.regDays}</span></td>
+        </tr>
+        ${person.officialHours[1] ? `
+        <tr>
+          <td></td>
+          <td style="font-weight: bold;">${person.officialHours[1]}</td>
+          <td></td>
+        </tr>` : ""}
+        ${person.officialHours[2] ? `
+        <tr>
+          <td></td>
+          <td style="font-weight: bold;">${person.officialHours[2]}</td>
+          <td></td>
+        </tr>` : ""}
+        <tr>
+          <td colspan="2">For arrival and departure</td>
+          <td>Saturdays <span style="font-weight:bold; text-decoration:underline;">AS REQUIRED</span></td>
+        </tr>
+      </table>
+
+      <table class="dtr-grid">
+        <thead>
+          <tr>
+            <th rowspan="2" class="dtr-day-col">DAY</th>
+            <th colspan="2">A.M.</th>
+            <th colspan="2">P.M.</th>
+            <th colspan="2">UNDER TIME</th>
+          </tr>
+          <tr>
+            <th class="dtr-time-col">Arrival</th>
+            <th class="dtr-time-col">Departure</th>
+            <th class="dtr-time-col">Arrival</th>
+            <th class="dtr-time-col">Departure</th>
+            <th class="dtr-ut-col">Hours</th>
+            <th class="dtr-ut-col">Minutes</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${tableRowsHtml}
+          <tr class="total-row">
+            <td colspan="5" style="text-align:right; padding-right:6px;">TOTAL</td>
+            <td></td>
+            <td>0</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="certify-text">
+        I certify on my honor that the above is a true and correct report of the hours of work performed, record of which was made daily at the time of arrival and departure from office.
+      </div>
+
+      <div class="sig-line">${person.dtrName}</div>
+      <div class="sig-sub">(Signature)</div>
+
+      <div class="verified-label">Verified as to the prescribed office hours.</div>
+
+      <div class="principal-name">LEILANIE A. ENGALAN</div>
+      <div class="principal-title">Principal II</div>
+    </div>
+  `;
+
+  viewport.innerHTML = `
+    <div class="dtr-sheet-wrapper">
+      <div class="dtr-print-page">
+        ${singleFormHtml}
+        ${singleFormHtml}
+      </div>
+    </div>
+  `;
+}
+</script>
+  <!-- CryptoJS for 4-Digit PIN AES Encryption & SHA-256 Hashing -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js"></script>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --accent: #0f766e;
+      --border: #cbd5e1;
+      --bg: #f8fafc;
+      --text: #0f172a;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    /* ================= ADMIN DASHBOARD (HIDDEN ON PRINT) ================= */
+    .dashboard-wrapper {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .topbar {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a 55%, #1d4ed8);
+      color: #fff;
+      padding: 18px 24px;
+      border-radius: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 4px 12px rgba(30, 58, 138, 0.18);
+    }
+    .school-brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .school-logo {
+      width: 72px;
+      height: 72px;
+      object-fit: contain;
+      background: #ffffff;
+      border-radius: 50%;
+      padding: 4px;
+      border: 2px solid #93c5fd;
+      flex-shrink: 0;
+    }
+    .school-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: #bfdbfe;
+      margin-bottom: 3px;
+    }
+    .topbar h1 { margin: 0; font-size: 1.3rem; letter-spacing: 0.2px; }
+    .topbar p { margin: 4px 0 0; font-size: 0.85rem; opacity: 0.92; }
+
+    .grid-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 0.98rem;
+      color: var(--primary);
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .form-row { margin-bottom: 10px; }
+    .form-row label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: #334155;
+    }
+    input[type="text"], input[type="password"], input[type="file"], select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      background: #fff;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 6px;
+      padding: 9px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: background 0.15s;
+    }
+    .btn-primary { background: #1d4ed8; color: #fff; }
+    .btn-primary:hover { background: #1e40af; }
+    .btn-success { background: #0f766e; color: #fff; }
+    .btn-success:hover { background: #115e59; }
+    .btn-dark { background: #0f172a; color: #fff; }
+    .btn-dark:hover { background: #334155; }
+    .btn-outline { background: #f1f5f9; color: #1e293b; border: 1px solid #cbd5e1; }
+    .btn-outline:hover { background: #e2e8f0; }
+
+    .status-badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: #fef3c7;
+      color: #92400e;
+    }
+    .status-badge.unlocked { background: #dcfce7; color: #166534; }
+
+    .meta-pill {
+      background: var(--primary-light);
+      border: 1px solid #bfdbfe;
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 0.8rem;
+      margin-top: 8px;
+      line-height: 1.45;
+    }
+
+    /* Lock overlay for DTR Preview */
+    .preview-container {
+      margin-top: 20px;
+      background: #e2e8f0;
+      padding: 20px;
+      border-radius: 12px;
+      display: flex;
+      justify-content: center;
+      overflow-x: auto;
+    }
+    .locked-box {
+      background: #fff;
+      padding: 40px;
+      border-radius: 10px;
+      text-align: center;
+      max-width: 440px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    }
+
+    /* Developer Footer */
+    .dev-footer {
+      max-width: 1360px;
+      margin: 24px auto 12px;
+      padding: 16px 22px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--primary);
+      border-radius: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.84rem;
+      color: #334155;
+    }
+    .dev-footer strong { color: #0f172a; }
+    .dev-contact-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.82rem;
+    }
+
+    /* ================= HALF-A4 LENGTHWISE FIT & BLACK BORDER ================= */
+    .dtr-sheet-wrapper {
+      background: #fff;
+      width: 210mm;
+      min-height: 148.5mm; /* Half A4 lengthwise height */
+      max-height: 297mm;
+      padding: 4mm 5mm;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.14);
+      font-family: Arial, Helvetica, sans-serif;
+      color: #000;
+    }
+
+    .dtr-print-page {
+      background: #fff;
+      width: 100%;
+      min-height: 140mm;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6mm;
+      color: #000;
+    }
+
+    .cs-form {
+      width: 100%;
+      height: 100%;
+      border: 1.5px solid #000; /* Crisp solid black border around the DTR portion */
+      padding: 4.5mm 5.5mm;
+      font-size: 8.6px;
+      line-height: 1.14;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #fff;
+    }
+    .cs-header-num {
+      font-size: 7.8px;
+      font-style: italic;
+      margin-bottom: 1px;
+    }
+    .cs-title {
+      text-align: center;
+      font-weight: bold;
+      font-size: 10.8px;
+      letter-spacing: 0.5px;
+      margin-bottom: 5px;
+    }
+    .cs-name-box {
+      text-align: center;
+      font-weight: bold;
+      font-size: 10px;
+      border-bottom: 1px solid #000;
+      padding-bottom: 1.5px;
+      margin: 0 10px 1.5px;
+      text-transform: uppercase;
+    }
+    .cs-name-sub {
+      text-align: center;
+      font-size: 7.2px;
+      font-style: italic;
+      margin-bottom: 4px;
+    }
+    .cs-meta-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 4px;
+      font-size: 7.8px;
+    }
+    .cs-meta-table td {
+      padding: 0.8px 2px;
+      vertical-align: top;
+    }
+    .underline-val {
+      border-bottom: 1px solid #000;
+      font-weight: bold;
+      display: inline-block;
+      min-width: 105px;
+      text-align: center;
+    }
+
+    .dtr-grid {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+    .dtr-grid th, .dtr-grid td {
+      border: 1px solid #000;
+      text-align: center;
+      height: 11.4px;
+      padding: 0 1px;
+      font-size: 7.6px;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .dtr-grid th {
+      font-weight: bold;
+      font-size: 7.3px;
+      background: #fff;
+    }
+    .dtr-day-col { width: 9%; font-weight: bold; }
+    .dtr-time-col { width: 17.5%; }
+    .dtr-ut-col { width: 10.5%; }
+
+    .special-day-cell {
+      font-weight: bold;
+      font-size: 7.2px;
+      letter-spacing: 0.3px;
+    }
+    .x-cell {
+      font-weight: bold;
+      background: #f8fafc;
+    }
+    .total-row td {
+      font-weight: bold;
+      height: 13px;
+    }
+
+    .certify-text {
+      font-size: 7.2px;
+      text-align: justify;
+      margin-top: 4px;
+      line-height: 1.18;
+      text-indent: 14px;
+    }
+    .sig-line {
+      border-bottom: 1px solid #000;
+      margin: 12px 18px 1.5px;
+      text-align: center;
+      font-weight: bold;
+      font-size: 8.6px;
+    }
+    .sig-sub {
+      text-align: center;
+      font-size: 7.2px;
+    }
+    .verified-label {
+      font-size: 7.2px;
+      margin-top: 4px;
+    }
+    .principal-name {
+      text-align: center;
+      font-weight: bold;
+      font-size: 8.6px;
+      margin-top: 10px;
+      border-bottom: 1px solid #000;
+      margin-left: 24px;
+      margin-right: 24px;
+    }
+    .principal-title {
+      text-align: center;
+      font-size: 7.6px;
+      font-style: italic;
+    }
+
+    /* ================= PRINT MEDIA QUERIES (STRICT BORDER-ONLY, NO FOOTNOTES) ================= */
+    @media print {
+      html, body {
+        width: 210mm;
+        height: 148.5mm;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #fff !important;
+        overflow: hidden !important;
+      }
+      .no-print, footer, .dev-footer, .dashboard-wrapper {
+        display: none !important;
+        visibility: hidden !important;
+      }
+      .preview-container {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #fff !important;
+        border: none !important;
+        box-shadow: none !important;
+        display: block !important;
+        width: 210mm !important;
+        height: 148.5mm !important;
+        overflow: hidden !important;
+      }
+      .preview-container > *:not(.dtr-sheet-wrapper) {
+        display: none !important;
+      }
+      .dtr-sheet-wrapper {
+        box-shadow: none !important;
+        border: none !important;
+        width: 210mm !important;
+        height: 148.5mm !important; /* Half A4 lengthwise */
+        min-height: 0 !important;
+        max-height: 148.5mm !important;
+        padding: 3mm 4mm !important;
+        margin: 0 !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+        page-break-after: avoid !important;
+        break-after: avoid !important;
+        overflow: hidden !important;
+      }
+      .dtr-print-page {
+        width: 100% !important;
+        height: 100% !important;
+        min-height: 0 !important;
+        gap: 4mm !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .cs-form {
+        border: 1.5px solid #000 !important;
+        box-shadow: none !important;
+        height: 100% !important;
+      }
+      @page {
+        size: 210mm 148.5mm;
+        margin: 0mm;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="dashboard-wrapper no-print">
+  <div class="topbar">
+    <div class="school-brand">
+      <img
+        src="cpghs new logo.png"
+        alt="Carlos P. Garcia High School Logo"
+        class="school-logo"
+        onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2246%22 fill=%22%231e3a8a%22/><text x=%2250%22 y=%2256%22 font-size=%2222%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22>CPGHS</text></svg>';"
+      />
+      <div>
+        <div class="school-kicker">Carlos P. Garcia High School &bull; School ID: 305347</div>
+        <h1>CS Form No. 48 — Biometric DTR Dashboard &amp; Print System</h1>
+        <p>Automated Official Time Enforcement, 4-Digit PIN AES Encryption &amp; Ready-to-Print Civil Service DTR</p>
+      </div>
+    </div>
+    <div>
+      <span id="lockStatusBadge" class="status-badge">LOCKED (Enter 4-Digit PIN)</span>
+    </div>
+  </div>
+
+  <div class="grid-controls">
+    <!-- STEP 1: UPLOAD & ENCRYPT BIOMETRICS -->
+    <div class="card">
+      <h2>1. Admin Biometric Upload &amp; 4-Digit PIN</h2>
+      <div class="form-row">
+        <label>Upload Raw Biometric Excel File (<code>RAW Biometric Data.xlsx</code>)</label>
+        <input type="file" id="biometricFile" accept=".xlsx,.xls,.csv" />
+      </div>
+      <div class="form-row">
+        <label>4-Digit Admin Encryption PIN (Required to Encrypt / Unlock)</label>
+        <input type="password" id="adminPin" maxlength="4" pattern="\d{4}" placeholder="Enter 4-digit PIN (e.g., 1234)" />
+      </div>
+      <div class="form-row">
+        <label>Google Apps Script Web App URL (Optional for Cloud Sync)</label>
+        <input type="text" id="gasUrl" placeholder="https://script.google.com/macros/s/.../exec" />
+      </div>
+      <div class="btn-group">
+        <button class="btn-primary" onclick="processAndEncryptUpload()">Encrypt &amp; Load Biometrics</button>
+        <button class="btn-outline" onclick="unlockWithPin()">Unlock Stored Data</button>
+        <button class="btn-outline" onclick="fetchFromGoogleSheets()">Pull from Sheets</button>
+      </div>
+    </div>
+
+    <!-- STEP 2: PERSONNEL SELECTION & FILTER -->
+    <div class="card">
+      <h2>2. Personnel Selection Panel</h2>
+      <div class="form-row">
+        <label>Filter Category (Teaching / Non-Teaching)</label>
+        <select id="roleFilter" onchange="populatePersonnelDropdown()">
+          <option value="ALL">All Personnel (39 Staff)</option>
+          <option value="Teacher">Teaching Personnel (Teachers)</option>
+          <option value="Non-Teaching">Non-Teaching Personnel (Admin)</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label>Select Teacher or Non-Teaching Personnel</label>
+        <select id="personnelSelect" onchange="renderSelectedDTR()"></select>
+      </div>
+      <div id="personnelMetaBox" class="meta-pill">
+        Select a personnel to inspect their official schedule &amp; noon-break rules.
+      </div>
+    </div>
+
+    <!-- STEP 3: MONTH / HOLIDAY OVERRIDES & PRINT -->
+    <div class="card">
+      <h2>3. Period Remarks &amp; Print Form 48</h2>
+      <div class="form-row">
+        <label>DTR Period Header</label>
+        <input type="text" id="periodLabel" value="NOVEMBER  1-30, 2026" onchange="renderSelectedDTR()" />
+      </div>
+      <div class="form-row">
+        <label>Special Day Remarks (Day:LABEL, comma-separated)</label>
+        <input type="text" id="specialRemarksInput" value="2:HOLIDAY, 17:ASEAN SUMMIT, 30:HOLIDAY" onchange="renderSelectedDTR()" />
+      </div>
+      <div class="form-row">
+        <label>Print Portion Mode</label>
+        <select id="printModeSelect" onchange="renderSelectedDTR()">
+          <option value="BOTH">Front &amp; Back Portion (2 Pages — Duplex A4)</option>
+          <option value="BACK_ONLY">Back Portion Only (INSTRUCTIONS Image)</option>
+          <option value="FRONT_ONLY">Front Portion Only (CS Form No. 48)</option>
+        </select>
+      </div>
+      <div class="btn-group">
+        <button class="btn-success" onclick="window.print()">🖨️ Print Official DTR (Form 48)</button>
+        <button class="btn-dark" onclick="syncToGoogleSheets()">☁️ Sync Encrypted Batch to Sheets</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRINTABLE DTR VIEWPORT -->
+<div class="preview-container" id="previewViewport">
+  <div class="locked-box no-print" id="lockedNotice">
+    <h3>🔒 Encrypted DTR Vault</h3>
+    <p>Upload <strong>RAW Biometric Data.xlsx</strong> with a 4-digit PIN or enter your existing 4-digit PIN above to decrypt and view personnel Daily Time Records.</p>
+  </div>
+</div>
+
+<!-- DEVELOPER CONTACT FOOTER -->
+<footer class="dev-footer no-print">
+  <div>
+    <strong>System Developer:</strong> Alfred B. Solajes &mdash; Teacher III, School ICT Coordinator
+    <div style="font-size:0.78rem; color:#64748b; margin-top:2px;">
+      Carlos P. Garcia High School (School ID: 305347) &bull; Civil Service Form No. 48 Automation
+    </div>
+  </div>
+  <div class="dev-contact-list">
+    <div><strong>Email:</strong> <a href="mailto:alfred.solajes@deped.gov.ph">alfred.solajes@deped.gov.ph</a></div>
+    <div><strong>Contact No.:</strong> <a href="tel:09928135147">09928135147</a></div>
+  </div>
+</footer>
+
+<script>
+/**
+ * MASTER PERSONNEL CONFIGURATION
+ * Extracted directly from all 39 worksheets in DTR.xlsx
+ */
+const PERSONNEL_MASTER = [
   { dtrName: "JULIE T. NANALE", rawName: "Julie T. Nanale", dept: "Admin.", role: "Non-Teaching", officialHours: ["8:00am to 5:00pm"], regDays: "MONDAY - FRIDAY", hasNoonBreak: true, rules: { default: { start: "08:00", end: "17:00" } } },
   { dtrName: "JAMES L. DIARESCO", rawName: "James L. Diaresco", dept: "Admin.", role: "Non-Teaching", officialHours: ["8:00am to 5:00pm"], regDays: "MONDAY - FRIDAY", hasNoonBreak: true, rules: { default: { start: "08:00", end: "17:00" } } },
   { dtrName: "GERALDINE N. CUTLER", rawName: "Geraldine N. Cutler", dept: "Admin.", role: "Non-Teaching", officialHours: ["7:00am to 6:00pm", "WORK-WEEK ARRANGEMENT"], regDays: "MONDAY - THURSDAY", hasNoonBreak: true, rules: { default: { start: "07:00", end: "18:00" } } },
