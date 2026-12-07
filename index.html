@@ -76,6 +76,7 @@
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 16px;
       margin-top: 18px;
+      align-items: stretch;
     }
 
     .card {
@@ -84,6 +85,8 @@
       border-radius: 10px;
       padding: 16px 18px;
       box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+      display: flex;
+      flex-direction: column;
     }
     .card h2 {
       margin: 0 0 12px;
@@ -107,8 +110,25 @@
     .form-row-inline {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 10px;
+      gap: 10px;
+      margin-bottom: 12px;
+      align-items: end;
+    }
+    .form-row-inline > div {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      min-width: 0;
+    }
+    .form-row-inline label {
+      display: flex;
+      align-items: flex-end;
+      min-height: 28px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      line-height: 1.2;
+      color: #334155;
     }
     input[type="text"], input[type="password"], input[type="file"], input[type="time"], select {
       width: 100%;
@@ -117,6 +137,7 @@
       border-radius: 6px;
       font-size: 0.86rem;
       background: #fff;
+      min-height: 36px;
     }
     input:focus, select:focus {
       outline: none;
@@ -128,7 +149,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 10px;
+      margin-top: 6px;
     }
     button {
       cursor: pointer;
@@ -176,7 +197,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-top: 8px;
+      margin-top: 10px;
       max-height: 84px;
       overflow-y: auto;
     }
@@ -352,10 +373,11 @@
     }
     .cs-meta-table td {
       padding: 0.7px 2px;
-      vertical-align: top;
+      vertical-align: bottom;
     }
     .cs-meta-table td.reg-days-right {
-      text-align: right;
+      text-align: left;
+      padding-left: 4px;
     }
     .underline-val {
       border-bottom: 1px solid #000;
@@ -1291,15 +1313,15 @@ function renderSelectedDTR() {
     const hVal = person.officialHours[idx] || "";
     const dVal = daysLines[idx] || "";
     const leftCell = idx === 0 ? "Official hours" : "";
-    const isRightAligned = idx > 0 || /THURS|FRI/i.test(dVal);
+    const regPrefix = idx === 0 && dVal ? "Reg. Days " : "";
     const rightCell = dVal
-      ? `${idx === 0 ? "Reg. Days " : ""}<span style="font-weight:bold; text-decoration:underline;">${dVal}</span>`
+      ? `${regPrefix}<span style="font-weight:bold; text-decoration:underline;">${dVal}</span>`
       : "";
     scheduleRowsHtml += `
       <tr>
-        <td>${leftCell}</td>
+        <td style="width: 24%;">${leftCell}</td>
         <td style="width: 34%; font-weight: bold;">${hVal}</td>
-        <td style="width: 32%;" class="${isRightAligned ? "reg-days-right" : ""}">${rightCell}</td>
+        <td style="width: 42%;" class="reg-days-right">${rightCell}</td>
       </tr>`;
   }
 
@@ -1313,7 +1335,7 @@ function renderSelectedDTR() {
 
       <table class="cs-meta-table">
         <tr>
-          <td style="width: 34%;">For the month of</td>
+          <td style="width: 24%;">For the month of</td>
           <td colspan="2"><span class="underline-val">${periodText}</span></td>
         </tr>
         ${scheduleRowsHtml}
