@@ -163,16 +163,14 @@
       line-height: 1.45;
     }
 
-    /* Lock overlay & Preview Viewport */
+    /* Lock overlay for DTR Preview */
     .preview-container {
       margin-top: 20px;
       background: #e2e8f0;
-      padding: 24px;
+      padding: 20px;
       border-radius: 12px;
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 24px;
+      justify-content: center;
       overflow-x: auto;
     }
     .locked-box {
@@ -209,88 +207,68 @@
       font-size: 0.82rem;
     }
 
-    /* ================= EXACT TEMPLATE.XLSX A4 PRINT SHEET (90% SCALE) ================= */
-    .dtr-sheet-wrapper {
-      background: #fff;
-      width: 210mm;   /* A4 Width matching Template.xlsx paperSize=9 */
-      height: 297mm;  /* A4 Height matching Template.xlsx paperSize=9 */
-      padding: 6mm 7mm;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.14);
-      font-family: Arial, Helvetica, sans-serif;
-      color: #000;
-      overflow: hidden;
-    }
-
+    /* ================= EXACT TEMPLATE.XLSX PRINT SHEET ================= */
     .dtr-print-page {
-      width: 100%;
-      height: 100%;
+      background: #fff;
+      width: 215.9mm;
+      min-height: 279.4mm;
+      padding: 8mm 10mm;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 9mm;
-      transform: scale(0.95);
-      transform-origin: top center;
+      gap: 12mm;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+      font-family: Arial, Helvetica, sans-serif;
+      color: #000;
     }
 
     .cs-form {
       width: 100%;
-      font-size: 9px;
-      line-height: 1.18;
-      display: flex;
-      flex-direction: column;
+      font-size: 9.5px;
+      line-height: 1.2;
     }
     .cs-header-num {
-      font-size: 8px;
+      font-size: 8.5px;
       font-style: italic;
-      margin-bottom: 1px;
+      margin-bottom: 2px;
     }
     .cs-title {
       text-align: center;
       font-weight: bold;
-      font-size: 11.5px;
+      font-size: 12px;
       letter-spacing: 0.5px;
-      margin-bottom: 7px;
+      margin-bottom: 8px;
     }
     .cs-name-box {
       text-align: center;
       font-weight: bold;
-      font-size: 10.5px;
+      font-size: 11px;
       border-bottom: 1px solid #000;
       padding-bottom: 2px;
-      margin: 0 10px 2px;
+      margin: 0 12px 2px;
       text-transform: uppercase;
     }
     .cs-name-sub {
       text-align: center;
-      font-size: 7.5px;
+      font-size: 8px;
       font-style: italic;
-      margin-bottom: 5px;
+      margin-bottom: 6px;
     }
-
-    /* Schedule Meta Table matching image_64cdca.png & Template.xlsx */
     .cs-meta-table {
       width: 100%;
       border-collapse: collapse;
-      margin-bottom: 4px;
-      font-size: 8.3px;
+      margin-bottom: 5px;
+      font-size: 8.5px;
     }
     .cs-meta-table td {
-      padding: 1.5px 2px;
-      vertical-align: bottom;
+      padding: 1px 2px;
+      vertical-align: top;
     }
-    .underline-period {
-      border-bottom: 1.2px solid #000;
+    .underline-val {
+      border-bottom: 1px solid #000;
       font-weight: bold;
       display: inline-block;
-      min-width: 120px;
+      min-width: 110px;
       text-align: center;
-      padding: 0 4px;
-    }
-    .underline-sched {
-      border-bottom: 1.2px solid #000;
-      font-weight: bold;
-      display: inline-block;
-      width: 100%;
-      padding-left: 2px;
     }
 
     .dtr-grid {
@@ -301,25 +279,25 @@
     .dtr-grid th, .dtr-grid td {
       border: 1px solid #000;
       text-align: center;
-      height: 14.4px;
+      height: 14.2px;
       padding: 0 1px;
-      font-size: 8.3px;
+      font-size: 8.5px;
       overflow: hidden;
       white-space: nowrap;
     }
     .dtr-grid th {
       font-weight: bold;
-      font-size: 7.8px;
+      font-size: 8px;
       background: #fff;
     }
-    .dtr-day-col { width: 8.5%; font-weight: bold; }
+    .dtr-day-col { width: 9%; font-weight: bold; }
     .dtr-time-col { width: 17.5%; }
-    .dtr-ut-col { width: 10.75%; }
+    .dtr-ut-col { width: 10.5%; }
 
     .special-day-cell {
       font-weight: bold;
-      font-size: 7.8px;
-      letter-spacing: 0.3px;
+      font-size: 8px;
+      letter-spacing: 0.4px;
     }
     .x-cell {
       font-weight: bold;
@@ -331,103 +309,89 @@
     }
 
     .certify-text {
-      font-size: 7.8px;
+      font-size: 8px;
       text-align: justify;
       margin-top: 6px;
       line-height: 1.25;
-      text-indent: 16px;
+      text-indent: 18px;
     }
     .sig-line {
       border-bottom: 1px solid #000;
-      margin: 18px 18px 2px;
+      margin: 18px 20px 2px;
       text-align: center;
       font-weight: bold;
-      font-size: 9px;
+      font-size: 9.5px;
     }
     .sig-sub {
       text-align: center;
-      font-size: 7.8px;
+      font-size: 8px;
     }
     .verified-label {
-      font-size: 7.8px;
+      font-size: 8px;
       margin-top: 6px;
     }
     .principal-name {
       text-align: center;
       font-weight: bold;
-      font-size: 9px;
+      font-size: 9.5px;
       margin-top: 14px;
       border-bottom: 1px solid #000;
-      margin-left: 24px;
-      margin-right: 24px;
+      margin-left: 28px;
+      margin-right: 28px;
     }
     .principal-title {
       text-align: center;
-      font-size: 8.2px;
+      font-size: 8.5px;
       font-style: italic;
     }
 
-    /* ================= BACK PORTION OF CS FORM NO. 48 ================= */
-    .cs-back-form {
+
+    /* ================= BACK PORTION IMAGE SHEET (CS FORM NO. 48) ================= */
+    .dtr-back-sheet {
+      background: #fff;
+      width: 210mm;
+      height: 297mm;
+      padding: 6mm 7mm;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.14);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9mm;
+      overflow: hidden;
+    }
+    .dtr-back-copy {
       width: 100%;
       height: 100%;
-      border: 1.2px solid #000;
-      padding: 12px 14px;
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      font-size: 8.5px;
-      line-height: 1.38;
+      align-items: stretch;
+      justify-content: center;
+      overflow: hidden;
     }
-    .back-title {
-      text-align: center;
-      font-weight: bold;
-      font-size: 11px;
-      letter-spacing: 0.5px;
-      border-bottom: 1px solid #000;
-      padding-bottom: 5px;
-      margin-bottom: 8px;
-    }
-    .back-instructions p {
-      margin: 0 0 8px;
-      text-align: justify;
-      text-indent: 14px;
-    }
-    .back-remarks-box {
-      border: 1px solid #000;
-      padding: 8px 10px;
-      margin-top: 6px;
-    }
-    .back-remarks-title {
-      font-weight: bold;
-      text-align: center;
-      margin-bottom: 8px;
-      font-size: 8.5px;
-      text-transform: uppercase;
-    }
-    .ruled-line {
-      border-bottom: 1px solid #000;
-      height: 22px;
-      margin-bottom: 4px;
-    }
-    .back-summary-table {
+    .dtr-back-copy img {
       width: 100%;
-      border-collapse: collapse;
-      margin-top: 10px;
-      font-size: 8.3px;
-    }
-    .back-summary-table th, .back-summary-table td {
-      border: 1px solid #000;
-      padding: 5px 6px;
-      text-align: left;
-    }
-    .back-summary-table td.val-col {
-      text-align: center;
-      font-weight: bold;
-      width: 35%;
+      height: 100%;
+      object-fit: fill;
+      display: block;
     }
 
-    /* ================= PRINT MEDIA QUERIES (A4 PORTRAIT, TEMPLATE SCALE) ================= */
+    @media print {
+      .dtr-back-sheet {
+        box-shadow: none;
+        width: 210mm;
+        height: 297mm;
+        padding: 4mm 5mm;
+        margin: 0 auto;
+        page-break-before: always;
+        break-before: page;
+        page-break-after: auto;
+        break-after: auto;
+      }
+      .dtr-sheet-wrapper {
+        page-break-after: always;
+        break-after: page;
+      }
+    }
+
+    /* ================= PRINT MEDIA QUERIES ================= */
     @media print {
       body { background: #fff; }
       .no-print { display: none !important; }
@@ -437,26 +401,16 @@
         background: #fff;
         display: block;
       }
-      .dtr-sheet-wrapper {
-        box-shadow: none;
-        width: 210mm;
-        height: 297mm;
-        padding: 4mm 5mm;
-        margin: 0 auto;
-        page-break-after: always;
-        break-after: page;
-      }
-      .dtr-sheet-wrapper:last-child {
-        page-break-after: auto;
-        break-after: auto;
-      }
       .dtr-print-page {
-        transform: scale(0.90);
-        transform-origin: top center;
+        box-shadow: none;
+        width: 100%;
+        padding: 0;
+        margin: 0;
+        page-break-after: avoid;
       }
       @page {
-        size: A4 portrait;
-        margin: 0mm;
+        size: letter portrait;
+        margin: 8mm;
       }
     }
   </style>
@@ -475,7 +429,7 @@
       <div>
         <div class="school-kicker">Carlos P. Garcia High School &bull; School ID: 305347</div>
         <h1>CS Form No. 48 — Biometric DTR Dashboard &amp; Print System</h1>
-        <p>Automated Official Time Enforcement, Undertime Computation, 4-Digit PIN Encryption &amp; Duplex Print</p>
+        <p>Automated Official Time Enforcement, 4-Digit PIN AES Encryption &amp; Ready-to-Print Civil Service DTR</p>
       </div>
     </div>
     <div>
@@ -522,7 +476,7 @@
         <select id="personnelSelect" onchange="renderSelectedDTR()"></select>
       </div>
       <div id="personnelMetaBox" class="meta-pill">
-        Select a personnel to inspect their official schedule, regular days &amp; undertime rules.
+        Select a personnel to inspect their official schedule &amp; noon-break rules.
       </div>
     </div>
 
@@ -538,10 +492,11 @@
         <input type="text" id="specialRemarksInput" value="2:HOLIDAY, 17:ASEAN SUMMIT, 30:HOLIDAY" onchange="renderSelectedDTR()" />
       </div>
       <div class="form-row">
-        <label>Print Layout Mode</label>
+        <label>Print Portion Mode</label>
         <select id="printModeSelect" onchange="renderSelectedDTR()">
-          <option value="DUPLEX">Front &amp; Back Portion (2 Pages — A4 Template)</option>
-          <option value="FRONT_ONLY">Front Portion Only (1 Page — A4 Template)</option>
+          <option value="BOTH">Front &amp; Back Portion (2 Pages — Duplex A4)</option>
+          <option value="BACK_ONLY">Back Portion Only (INSTRUCTIONS Image)</option>
+          <option value="FRONT_ONLY">Front Portion Only (CS Form No. 48)</option>
         </select>
       </div>
       <div class="btn-group">
@@ -577,311 +532,48 @@
 <script>
 /**
  * MASTER PERSONNEL CONFIGURATION
- * - LEILANIE A. ENGALAN updated to Non-Teaching (Admin.)
- * - Multi-line schedulePairs align Official Hours with exact Reg. Days rows
- * - rules map JS getDay() (1=Mon, 2=Tue, 3=Wed, 4=Thu, 5=Fri) for strict AM clamping & Undertime computation
+ * Extracted directly from all 39 worksheets in DTR.xlsx
  */
 const PERSONNEL_MASTER = [
-  {
-    dtrName: "LEILANIE A. ENGALAN", rawName: "LEILANIE A. ENGALAN", dept: "Admin.", role: "Non-Teaching",
-    schedulePairs: [{ hours: "7:00am to 4:00pm", days: "MONDAY - FRIDAY" }],
-    hasNoonBreak: true,
-    rules: { default: { start: "07:00", end: "16:00" } }
-  },
-  {
-    dtrName: "JULIE T. NANALE", rawName: "Julie T. Nanale", dept: "Admin.", role: "Non-Teaching",
-    schedulePairs: [{ hours: "8:00am to 5:00pm", days: "MONDAY - FRIDAY" }],
-    hasNoonBreak: true,
-    rules: { default: { start: "08:00", end: "17:00" } }
-  },
-  {
-    dtrName: "JAMES L. DIARESCO", rawName: "James L. Diaresco", dept: "Admin.", role: "Non-Teaching",
-    schedulePairs: [{ hours: "8:00am to 5:00pm", days: "MONDAY - FRIDAY" }],
-    hasNoonBreak: true,
-    rules: { default: { start: "08:00", end: "17:00" } }
-  },
-  {
-    dtrName: "GERALDINE N. CUTLER", rawName: "Geraldine N. Cutler", dept: "Admin.", role: "Non-Teaching",
-    schedulePairs: [
-      { hours: "7:00am to 6:00pm", days: "MONDAY - THURSDAY" },
-      { hours: "WORK-WEEK ARRANGEMENT", days: "FRIDAY" }
-    ],
-    hasNoonBreak: true,
-    rules: { 5: { start: "07:00", end: "16:00", wfh: true }, default: { start: "07:00", end: "18:00" } }
-  },
-  {
-    dtrName: "JOSEPHINE R. GUEVARA", rawName: "JOSEPHINE R. GUEVARA", dept: "Admin.", role: "Non-Teaching",
-    schedulePairs: [{ hours: "7:00am to 4:00pm", days: "MONDAY - FRIDAY" }],
-    hasNoonBreak: true,
-    rules: { default: { start: "07:00", end: "16:00" } }
-  },
-  {
-    dtrName: "CONSORCIA D. ARCANGEL", rawName: "CONSORCIA D. ARCANGEL", dept: "Admin.", role: "Non-Teaching",
-    schedulePairs: [
-      { hours: "7:00am to 6:00pm", days: "MONDAY - THURSDAY" },
-      { hours: "WORK-WEEK ARRANGEMENT", days: "FRIDAY" }
-    ],
-    hasNoonBreak: true,
-    rules: { 5: { start: "07:00", end: "16:00", wfh: true }, default: { start: "07:00", end: "18:00" } }
-  },
-  {
-    dtrName: "RIZA SILVALLANA", rawName: "Riza L. Silvallana", dept: "Admin.", role: "Non-Teaching",
-    schedulePairs: [
-      { hours: "7:00am to 6:00pm", days: "MON-WED, FRIDAY" },
-      { hours: "WORK-WEEK ARRANGEMENT", days: "THURSDAY" }
-    ],
-    hasNoonBreak: true,
-    rules: { 4: { start: "07:00", end: "16:00", wfh: true }, default: { start: "07:00", end: "18:00" } }
-  },
-  {
-    dtrName: "DESIREE T. CASTILLO", rawName: "Desiree T. Castillo", dept: "Admin.", role: "Non-Teaching",
-    schedulePairs: [{ hours: "8:00am to 5:00pm", days: "MONDAY - FRIDAY" }],
-    hasNoonBreak: true,
-    rules: { default: { start: "08:00", end: "17:00" } }
-  },
-  {
-    dtrName: "TERESITA C. SACUROM", rawName: "TERESITA  A. SACUROM", dept: "Filipino", role: "Teacher",
-    schedulePairs: [{ hours: "7:00am to 3:30pm", days: "MONDAY - FRIDAY" }],
-    hasNoonBreak: false,
-    rules: { default: { start: "07:00", end: "15:30" } }
-  },
-  {
-    dtrName: "LYN B. DELA CRUZ", rawName: "Lyn B. Dela Cruz", dept: "Filipino", role: "Teacher",
-    schedulePairs: [{ hours: "7:00am to 2:30pm", days: "MONDAY - FRIDAY" }],
-    hasNoonBreak: false,
-    rules: { default: { start: "07:00", end: "14:30" } }
-  },
-  {
-    dtrName: "ARLENE T. CUNANAN", rawName: "Arlene T. Cunanan", dept: "Filipino", role: "Teacher",
-    schedulePairs: [
-      { hours: "7:00am to 3:00pm", days: "MONDAY" },
-      { hours: "7:00am to 2:30pm", days: "TUES - FRI" }
-    ],
-    hasNoonBreak: false,
-    rules: { 1: { start: "07:00", end: "15:00" }, default: { start: "07:00", end: "14:30" } }
-  },
-  {
-    dtrName: "GINA A. MARGALLO", rawName: "Gina  A. Margallo", dept: "Filipino", role: "Teacher",
-    schedulePairs: [
-      { hours: "7:00am to 2:30pm", days: "MONDAY" },
-      { hours: "8:00am to 3:30pm", days: "TUES - FRI" }
-    ],
-    hasNoonBreak: false,
-    rules: { 1: { start: "07:00", end: "14:30" }, default: { start: "08:00", end: "15:30" } }
-  },
-  {
-    dtrName: "HOMER T. PEÑAFLOR II", rawName: "Homer T. Peñaflor", dept: "English", role: "Teacher",
-    schedulePairs: [{ hours: "8:00am to 3:30pm", days: "MONDAY - FRIDAY" }],
-    hasNoonBreak: false,
-    rules: { default: { start: "08:00", end: "15:30" } }
-  },
-  {
-    dtrName: "JUSTINE L. GARCIA", rawName: "Justine L. Garcia", dept: "English", role: "Teacher",
-    schedulePairs: [
-      { hours: "7:00am to 1:30pm", days: "MON/TUE/THU/FRI" },
-      { hours: "7:00am to 2:30pm", days: "WEDNESDAY" }
-    ],
-    hasNoonBreak: false,
-    rules: { 3: { start: "07:00", end: "14:30" }, default: { start: "07:00", end: "13:30" } }
-  },
-  {
-    dtrName: "HELEN S. ORIS", rawName: "Helen S. Oris", dept: "English", role: "Teacher",
-    schedulePairs: [{ hours: "8:00am to 3:30pm", days: "MONDAY - FRIDAY" }],
-    hasNoonBreak: false,
-    rules: { default: { start: "08:00", end: "15:30" } }
-  },
-  {
-    dtrName: "JUDY B. LITA", rawName: "Judy B. Lita", dept: "English", role: "Teacher",
-    schedulePairs: [
-      { hours: "7:00am to 3:00pm", days: "MONDAY" },
-      { hours: "9:00am to 3:30pm", days: "TUES - FRI" }
-    ],
-    hasNoonBreak: false,
-    rules: { 1: { start: "07:00", end: "15:00" }, default: { start: "09:00", end: "15:30" } }
-  },
-  {
-    dtrName: "AGNES M. SANTIAGO", rawName: "Agnes M. Santiago", dept: "English", role: "Teacher",
-    schedulePairs: [{ hours: "7:00am to 1:30pm", days: "MONDAY - FRIDAY" }],
-    hasNoonBreak: false,
-    rules: { default: { start: "07:00", end: "13:30" } }
-  },
-  {
-    dtrName: "LALAINE S. LUSTICA", rawName: "Lalaine S. Lustica", dept: "English", role: "Teacher",
-    schedulePairs: [
-      { hours: "9:00am to 3:30pm", days: "MON - THU" },
-      { hours: "8:00am to 2:30pm", days: "FRIDAY" }
-    ],
-    hasNoonBreak: false,
-    rules: { 5: { start: "08:00", end: "14:30" }, default: { start: "09:00", end: "15:30" } }
-  },
-  {
-    dtrName: "MARK ANTHONY D. RAFAEL", rawName: "Mark Anthony D. Rafael", dept: "MAPEH", role: "Teacher",
-    schedulePairs: [{ hours: "8:00am to 3:30pm", days: "MONDAY - FRIDAY" }],
-    hasNoonBreak: false,
-    rules: { default: { start: "08:00", end: "15:30" } }
-  },
-  {
-    dtrName: "ANGELICA AMOR M. ABE", rawName: "Angelica Amor M. Abe", dept: "Math", role: "Teacher",
-    schedulePairs: [
-      { hours: "7:00am to 2:30pm", days: "MONDAY" },
-      { hours: "9:00am to 3:30pm", days: "TUES - WED" },
-      { hours: "8:00am to 2:30pm", days: "THURS - FRI" }
-    ],
-    hasNoonBreak: true,
-    rules: {
-      1: { start: "07:00", end: "14:30" },
-      2: { start: "09:00", end: "15:30" },
-      3: { start: "09:00", end: "15:30" },
-      default: { start: "08:00", end: "14:30" }
-    }
-  },
-  {
-    dtrName: "JUNALYN L. SISTONA", rawName: "JUNALYN A. LASALA", dept: "MAPEH", role: "Teacher",
-    schedulePairs: [
-      { hours: "7:00am to 2:30pm", days: "MONDAY" },
-      { hours: "8:00am to 2:30pm", days: "TUES - FRI" }
-    ],
-    hasNoonBreak: true,
-    rules: { 1: { start: "07:00", end: "14:30" }, default: { start: "08:00", end: "14:30" } }
-  },
-  {
-    dtrName: "ALFRED B. SOLAJES", rawName: "Alfred B. Solajes", dept: "Science", role: "Teacher",
-    schedulePairs: [
-      { hours: "8:00am to 2:30pm", days: "MON/TUES/WED" },
-      { hours: "7:00am to 1:30pm", days: "THURS/FRI" }
-    ],
-    hasNoonBreak: false,
-    rules: {
-      1: { start: "08:00", end: "14:30" },
-      2: { start: "08:00", end: "14:30" },
-      3: { start: "08:00", end: "14:30" },
-      default: { start: "07:00", end: "13:30" }
-    }
-  },
-  {
-    dtrName: "AIZA MAE M. LAFORTEZA", rawName: "Aiza Mae M. Laforteza", dept: "MAPEH", role: "Teacher",
-    schedulePairs: [
-      { hours: "7:00am to 2:30pm", days: "MONDAY" },
-      { hours: "8:00am to 2:30pm", days: "TUES/WED/THU/FRI" }
-    ],
-    hasNoonBreak: false,
-    rules: { 1: { start: "07:00", end: "14:30" }, default: { start: "08:00", end: "14:30" } }
-  },
-  {
-    dtrName: "ANANIA T. MIRANDA", rawName: "Anania T. Miranda", dept: "Math", role: "Teacher",
-    schedulePairs: [
-      { hours: "7:00am to 2:30pm", days: "MON - TUES" },
-      { hours: "7:00am to 1:30pm", days: "WEDNESDAY" },
-      { hours: "7:00am to 2:30pm", days: "THURS - FRI" }
-    ],
-    hasNoonBreak: true,
-    rules: { 3: { start: "07:00", end: "13:30" }, default: { start: "07:00", end: "14:30" } }
-  },
-  {
-    dtrName: "CHERRY A. FERRER", rawName: "Cherry A. Ferrer", dept: "MAPEH", role: "Teacher",
-    schedulePairs: [
-      { hours: "9:00am to 3:30pm", days: "MON/TUE/THU/FRI" },
-      { hours: "8:00am to 2:30pm", days: "WEDNESDAY" }
-    ],
-    hasNoonBreak: false,
-    rules: { 3: { start: "08:00", end: "14:30" }, default: { start: "09:00", end: "15:30" } }
-  },
-  {
-    dtrName: "JOHN ARVIN S. ARENDAIN", rawName: "John Arvin S. Arendain", dept: "Math", role: "Teacher",
-    schedulePairs: [{ hours: "7:00am to 1:30pm", days: "MONDAY - FRIDAY" }],
-    hasNoonBreak: false,
-    rules: { default: { start: "07:00", end: "13:30" } }
-  },
-  {
-    dtrName: "JOSELITO D. FADRIGORE", rawName: "Joselito D. Fadrigore", dept: "TLE", role: "Teacher",
-    schedulePairs: [{ hours: "7:00am to 1:30pm", days: "MONDAY - FRIDAY" }],
-    hasNoonBreak: false,
-    rules: { default: { start: "07:00", end: "13:30" } }
-  },
-  {
-    dtrName: "MARY ANN C. RUIZ", rawName: "Mary Ann C. Ruiz", dept: "AP", role: "Teacher",
-    schedulePairs: [
-      { hours: "7:00am to 1:30pm", days: "MON - THURS" },
-      { hours: "7:00am to 2:30pm", days: "FRIDAY" }
-    ],
-    hasNoonBreak: false,
-    rules: { 5: { start: "07:00", end: "14:30" }, default: { start: "07:00", end: "13:30" } }
-  },
-  {
-    dtrName: "MARY CRIS C. ABAD", rawName: "Mary Cris C. Abad", dept: "AP", role: "Teacher",
-    schedulePairs: [
-      { hours: "7:00am to 2:30pm", days: "MON - TUES" },
-      { hours: "7:00am to 1:30pm", days: "WED - FRI" }
-    ],
-    hasNoonBreak: false,
-    rules: { 1: { start: "07:00", end: "14:30" }, 2: { start: "07:00", end: "14:30" }, default: { start: "07:00", end: "13:30" } }
-  },
-  {
-    dtrName: "RHYAN B. LORESCO", rawName: "Rhyan B. Loresco", dept: "TLE", role: "Teacher",
-    schedulePairs: [{ hours: "7:00am to 1:30pm", days: "MONDAY - FRIDAY" }],
-    hasNoonBreak: false,
-    rules: { default: { start: "07:00", end: "13:30" } }
-  },
-  {
-    dtrName: "EARL N. CARESOSA", rawName: "Earl N. Caresosa", dept: "ESP", role: "Teacher",
-    schedulePairs: [{ hours: "7:00am to 2:30pm", days: "MONDAY - FRIDAY" }],
-    hasNoonBreak: false,
-    rules: { default: { start: "07:00", end: "14:30" } }
-  },
-  {
-    dtrName: "JAIME C. LARIOSA JR.", rawName: "Jaime C. Lariosa Jr.", dept: "AP", role: "Teacher",
-    schedulePairs: [{ hours: "8:00am to 2:30pm", days: "MONDAY - FRIDAY" }],
-    hasNoonBreak: false,
-    rules: { default: { start: "08:00", end: "14:30" } }
-  },
-  {
-    dtrName: "SYLVETH C. BOLIVAR", rawName: "Sylveth C. Bolivar", dept: "Science", role: "Teacher",
-    schedulePairs: [
-      { hours: "7:00am to 2:30pm", days: "MONDAY" },
-      { hours: "7:00am to 1:30pm", days: "T/W/TH/F" }
-    ],
-    hasNoonBreak: false,
-    rules: { 1: { start: "07:00", end: "14:30" }, default: { start: "07:00", end: "13:30" } }
-  },
-  {
-    dtrName: "EUCLID D. TORRE", rawName: "Euclid D. Torre", dept: "Math", role: "Teacher",
-    schedulePairs: [
-      { hours: "8:00am to 3:30pm", days: "T/W/TH/F" },
-      { hours: "7:00am to 1:30pm", days: "MONDAY" }
-    ],
-    hasNoonBreak: true,
-    rules: { 1: { start: "07:00", end: "13:30" }, default: { start: "08:00", end: "15:30" } }
-  },
-  {
-    dtrName: "MARICHRIS B. MORALES", rawName: "Marichris B. Morales", dept: "TLE", role: "Teacher",
-    schedulePairs: [{ hours: "7:00am to 2:30pm", days: "MONDAY - FRIDAY" }],
-    hasNoonBreak: false,
-    rules: { default: { start: "07:00", end: "14:30" } }
-  },
-  {
-    dtrName: "MA. APRIL G. BONDAD", rawName: "Ma. April G. Bondad", dept: "TLE", role: "Teacher",
-    schedulePairs: [{ hours: "7:00am to 1:30pm", days: "MONDAY - FRIDAY" }],
-    hasNoonBreak: false,
-    rules: { default: { start: "07:00", end: "13:30" } }
-  },
-  {
-    dtrName: "LEA C. JUADIONG", rawName: "Lea C. Juadiong", dept: "Science", role: "Teacher",
-    schedulePairs: [{ hours: "7:00am to 1:30pm", days: "MONDAY - FRIDAY" }],
-    hasNoonBreak: false,
-    rules: { default: { start: "07:00", end: "13:30" } }
-  },
-  {
-    dtrName: "MARICRIS M. ARATAN", rawName: "MARICRIS M. ARATAN", dept: "Faculty", role: "Teacher",
-    schedulePairs: [{ hours: "7:00am to 2:30pm", days: "MONDAY - FRIDAY" }],
-    hasNoonBreak: false,
-    rules: { default: { start: "07:00", end: "14:30" } }
-  },
-  {
-    dtrName: "AGNES G. TAN", rawName: "Agnes G. Tan", dept: "AP", role: "Teacher",
-    schedulePairs: [{ hours: "7:00am to 1:30pm", days: "MONDAY - FRIDAY" }],
-    hasNoonBreak: false,
-    rules: { default: { start: "07:00", end: "13:30" } }
-  }
+  { dtrName: "LEILANIE A. ENGALAN", rawName: "LEILANIE A. ENGALAN", dept: "Faculty", role: "Teacher", officialHours: ["7:00am to 4:00pm"], regDays: "MONDAY - FRIDAY", hasNoonBreak: true, rules: { default: { start: "07:00", end: "16:00" } } },
+  { dtrName: "JULIE T. NANALE", rawName: "Julie T. Nanale", dept: "Admin.", role: "Non-Teaching", officialHours: ["8:00am to 5:00pm"], regDays: "MONDAY - FRIDAY", hasNoonBreak: true, rules: { default: { start: "08:00", end: "17:00" } } },
+  { dtrName: "JAMES L. DIARESCO", rawName: "James L. Diaresco", dept: "Admin.", role: "Non-Teaching", officialHours: ["8:00am to 5:00pm"], regDays: "MONDAY - FRIDAY", hasNoonBreak: true, rules: { default: { start: "08:00", end: "17:00" } } },
+  { dtrName: "GERALDINE N. CUTLER", rawName: "Geraldine N. Cutler", dept: "Admin.", role: "Non-Teaching", officialHours: ["7:00am to 6:00pm", "WORK-WEEK ARRANGEMENT"], regDays: "MONDAY - THURSDAY", hasNoonBreak: true, rules: { default: { start: "07:00", end: "18:00" } } },
+  { dtrName: "JOSEPHINE R. GUEVARA", rawName: "JOSEPHINE R. GUEVARA", dept: "Admin.", role: "Non-Teaching", officialHours: ["7:00am to 4:00pm"], regDays: "MONDAY - FRIDAY", hasNoonBreak: true, rules: { default: { start: "07:00", end: "16:00" } } },
+  { dtrName: "CONSORCIA D. ARCANGEL", rawName: "CONSORCIA D. ARCANGEL", dept: "Admin.", role: "Non-Teaching", officialHours: ["7:00am to 6:00pm", "WORK-WEEK ARRANGEMENT"], regDays: "MONDAY - THURSDAY", hasNoonBreak: true, rules: { default: { start: "07:00", end: "18:00" } } },
+  { dtrName: "RIZA SILVALLANA", rawName: "Riza L. Silvallana", dept: "Admin.", role: "Non-Teaching", officialHours: ["7:00am to 6:00pm", "WORK-WEEK ARRANGEMENT"], regDays: "MON-WED, FRIDAY", hasNoonBreak: true, rules: { default: { start: "07:00", end: "18:00" } } },
+  { dtrName: "DESIREE T. CASTILLO", rawName: "Desiree T. Castillo", dept: "Admin.", role: "Non-Teaching", officialHours: ["8:00am to 5:00pm"], regDays: "MONDAY - FRIDAY", hasNoonBreak: true, rules: { default: { start: "08:00", end: "17:00" } } },
+  { dtrName: "TERESITA C. SACUROM", rawName: "TERESITA  A. SACUROM", dept: "Filipino", role: "Teacher", officialHours: ["7:00am to 3:30pm"], regDays: "MONDAY - FRIDAY", hasNoonBreak: false, rules: { default: { start: "07:00", end: "15:30" } } },
+  { dtrName: "LYN B. DELA CRUZ", rawName: "Lyn B. Dela Cruz", dept: "Filipino", role: "Teacher", officialHours: ["7:00am to 2:30pm"], regDays: "MONDAY - FRIDAY", hasNoonBreak: false, rules: { default: { start: "07:00", end: "14:30" } } },
+  { dtrName: "ARLENE T. CUNANAN", rawName: "Arlene T. Cunanan", dept: "Filipino", role: "Teacher", officialHours: ["7:00am to 3:00pm", "7:00am to 2:30pm"], regDays: "MONDAY", hasNoonBreak: false, rules: { 1: { start: "07:00", end: "15:00" }, default: { start: "07:00", end: "14:30" } } },
+  { dtrName: "GINA A. MARGALLO", rawName: "Gina  A. Margallo", dept: "Filipino", role: "Teacher", officialHours: ["7:00am to 2:30pm", "8:00am to 3:30pm"], regDays: "MONDAY", hasNoonBreak: false, rules: { 1: { start: "07:00", end: "14:30" }, default: { start: "08:00", end: "15:30" } } },
+  { dtrName: "HOMER T. PEÑAFLOR II", rawName: "Homer T. Peñaflor", dept: "English", role: "Teacher", officialHours: ["8:00am to 3:30pm"], regDays: "MONDAY - FRIDAY", hasNoonBreak: false, rules: { default: { start: "08:00", end: "15:30" } } },
+  { dtrName: "JUSTINE L. GARCIA", rawName: "Justine L. Garcia", dept: "English", role: "Teacher", officialHours: ["7:00am to 1:30pm", "7:00am to 2:30pm"], regDays: "MON/TUE/THU/FRI", hasNoonBreak: false, rules: { 3: { start: "07:00", end: "14:30" }, default: { start: "07:00", end: "13:30" } } },
+  { dtrName: "HELEN S. ORIS", rawName: "Helen S. Oris", dept: "English", role: "Teacher", officialHours: ["8:00am to 3:30pm"], regDays: "MONDAY - FRIDAY", hasNoonBreak: false, rules: { default: { start: "08:00", end: "15:30" } } },
+  { dtrName: "JUDY B. LITA", rawName: "Judy B. Lita", dept: "English", role: "Teacher", officialHours: ["7:00am to 3:00pm", "9:00am to 3:30pm"], regDays: "MONDAY", hasNoonBreak: false, rules: { 1: { start: "07:00", end: "15:00" }, default: { start: "09:00", end: "15:30" } } },
+  { dtrName: "AGNES M. SANTIAGO", rawName: "Agnes M. Santiago", dept: "English", role: "Teacher", officialHours: ["7:00am to 1:30pm"], regDays: "MONDAY - FRIDAY", hasNoonBreak: false, rules: { default: { start: "07:00", end: "13:30" } } },
+  { dtrName: "LALAINE S. LUSTICA", rawName: "Lalaine S. Lustica", dept: "English", role: "Teacher", officialHours: ["9:00am to 3:30pm", "8:00am to 2:30pm"], regDays: "MON - THU", hasNoonBreak: false, rules: { 5: { start: "08:00", end: "14:30" }, default: { start: "09:00", end: "15:30" } } },
+  { dtrName: "MARK ANTHONY D. RAFAEL", rawName: "Mark Anthony D. Rafael", dept: "MAPEH", role: "Teacher", officialHours: ["8:00am to 3:30pm"], regDays: "MONDAY - FRIDAY", hasNoonBreak: false, rules: { default: { start: "08:00", end: "15:30" } } },
+  { dtrName: "ANGELICA AMOR M. ABE", rawName: "Angelica Amor M. Abe", dept: "Math", role: "Teacher", officialHours: ["7:00am to 2:30pm", "9:00am to 3:30pm", "8:00am to 2:30pm"], regDays: "MONDAY", hasNoonBreak: true, rules: { 1: { start: "07:00", end: "14:30" }, 2: { start: "09:00", end: "15:30" }, default: { start: "08:00", end: "14:30" } } },
+  { dtrName: "JUNALYN L. SISTONA", rawName: "JUNALYN A. LASALA", dept: "MAPEH", role: "Teacher", officialHours: ["7:00am to 2:30pm", "8:00am to 2:30pm"], regDays: "MONDAY", hasNoonBreak: true, rules: { 1: { start: "07:00", end: "14:30" }, default: { start: "08:00", end: "14:30" } } },
+  { dtrName: "ALFRED B. SOLAJES", rawName: "Alfred B. Solajes", dept: "Science", role: "Teacher", officialHours: ["8:00am to 2:30pm", "7:00am to 1:30pm"], regDays: "MON/TUES/WED", hasNoonBreak: false, rules: { 1: { start: "08:00", end: "14:30" }, 2: { start: "08:00", end: "14:30" }, 3: { start: "08:00", end: "14:30" }, default: { start: "07:00", end: "13:30" } } },
+  { dtrName: "AIZA MAE M. LAFORTEZA", rawName: "Aiza Mae M. Laforteza", dept: "MAPEH", role: "Teacher", officialHours: ["7:00am to 2:30pm", "8:00am to 2:30pm"], regDays: "MONDAY", hasNoonBreak: false, rules: { 1: { start: "07:00", end: "14:30" }, default: { start: "08:00", end: "14:30" } } },
+  { dtrName: "ANANIA T. MIRANDA", rawName: "Anania T. Miranda", dept: "Math", role: "Teacher", officialHours: ["7:00am to 2:30pm", "7:00am to 1:30pm", "7:00am to 2:30pm"], regDays: "MON - TUES", hasNoonBreak: true, rules: { 3: { start: "07:00", end: "13:30" }, 4: { start: "07:00", end: "13:30" }, default: { start: "07:00", end: "14:30" } } },
+  { dtrName: "CHERRY A. FERRER", rawName: "Cherry A. Ferrer", dept: "MAPEH", role: "Teacher", officialHours: ["9:00am to 3:30pm", "8:00am to 2:30pm"], regDays: "MON/TUE/THU/FRI", hasNoonBreak: false, rules: { 3: { start: "08:00", end: "14:30" }, default: { start: "09:00", end: "15:30" } } },
+  { dtrName: "JOHN ARVIN S. ARENDAIN", rawName: "John Arvin S. Arendain", dept: "Math", role: "Teacher", officialHours: ["7:00am to 1:30pm"], regDays: "MONDAY - FRIDAY", hasNoonBreak: false, rules: { default: { start: "07:00", end: "13:30" } } },
+  { dtrName: "JOSELITO D. FADRIGORE", rawName: "Joselito D. Fadrigore", dept: "TLE", role: "Teacher", officialHours: ["7:00am to 1:30pm"], regDays: "MONDAY - FRIDAY", hasNoonBreak: false, rules: { default: { start: "07:00", end: "13:30" } } },
+  { dtrName: "MARY ANN C. RUIZ", rawName: "Mary Ann C. Ruiz", dept: "AP", role: "Teacher", officialHours: ["7:00am to 1:30pm", "7:00am to 2:30pm"], regDays: "MON - THURS", hasNoonBreak: false, rules: { 5: { start: "07:00", end: "14:30" }, default: { start: "07:00", end: "13:30" } } },
+  { dtrName: "MARY CRIS C. ABAD", rawName: "Mary Cris C. Abad", dept: "AP", role: "Teacher", officialHours: ["7:00am to 2:30pm", "7:00am to 1:30pm"], regDays: "MON - TUES", hasNoonBreak: false, rules: { 1: { start: "07:00", end: "14:30" }, 2: { start: "07:00", end: "14:30" }, default: { start: "07:00", end: "13:30" } } },
+  { dtrName: "RHYAN B. LORESCO", rawName: "Rhyan B. Loresco", dept: "TLE", role: "Teacher", officialHours: ["7:00am to 1:30pm"], regDays: "MONDAY - FRIDAY", hasNoonBreak: false, rules: { default: { start: "07:00", end: "13:30" } } },
+  { dtrName: "EARL N. CARESOSA", rawName: "Earl N. Caresosa", dept: "ESP", role: "Teacher", officialHours: ["7:00am to 2:30pm"], regDays: "MONDAY - FRIDAY", hasNoonBreak: false, rules: { default: { start: "07:00", end: "14:30" } } },
+  { dtrName: "JAIME C. LARIOSA JR.", rawName: "Jaime C. Lariosa Jr.", dept: "AP", role: "Teacher", officialHours: ["8:00am to 2:30pm"], regDays: "MONDAY - FRIDAY", hasNoonBreak: false, rules: { default: { start: "08:00", end: "14:30" } } },
+  { dtrName: "SYLVETH C. BOLIVAR", rawName: "Sylveth C. Bolivar", dept: "Science", role: "Teacher", officialHours: ["7:00am to 2:30pm", "7:00am to 1:30pm"], regDays: "MONDAY", hasNoonBreak: false, rules: { 1: { start: "07:00", end: "14:30" }, default: { start: "07:00", end: "13:30" } } },
+  { dtrName: "EUCLID D. TORRE", rawName: "Euclid D. Torre", dept: "Math", role: "Teacher", officialHours: ["8:00am to 3:30pm", "7:00am to 1:30pm"], regDays: "T/W/TH/F", hasNoonBreak: true, rules: { 1: { start: "07:00", end: "13:30" }, default: { start: "08:00", end: "15:30" } } },
+  { dtrName: "MARICHRIS B. MORALES", rawName: "Marichris B. Morales", dept: "TLE", role: "Teacher", officialHours: ["7:00am to 2:30pm"], regDays: "MONDAY - FRIDAY", hasNoonBreak: false, rules: { default: { start: "07:00", end: "14:30" } } },
+  { dtrName: "MA. APRIL G. BONDAD", rawName: "Ma. April G. Bondad", dept: "TLE", role: "Teacher", officialHours: ["7:00am to 1:30pm"], regDays: "MONDAY - FRIDAY", hasNoonBreak: false, rules: { default: { start: "07:00", end: "13:30" } } },
+  { dtrName: "LEA C. JUADIONG", rawName: "Lea C. Juadiong", dept: "Science", role: "Teacher", officialHours: ["7:00am to 1:30pm"], regDays: "MONDAY - FRIDAY", hasNoonBreak: false, rules: { default: { start: "07:00", end: "13:30" } } },
+  { dtrName: "MARICRIS M. ARATAN", rawName: "MARICRIS M. ARATAN", dept: "Faculty", role: "Teacher", officialHours: ["7:00am to 2:30pm"], regDays: "MONDAY - FRIDAY", hasNoonBreak: false, rules: { default: { start: "07:00", end: "14:30" } } },
+  { dtrName: "AGNES G. TAN", rawName: "Agnes G. Tan", dept: "AP", role: "Teacher", officialHours: ["7:00am to 1:30pm"], regDays: "MONDAY - FRIDAY", hasNoonBreak: false, rules: { default: { start: "07:00", end: "13:30" } } }
 ];
 
 const STORAGE_KEY_BLOB = "DTR_ENCRYPTED_BIOMETRIC_BLOB";
@@ -1120,33 +812,6 @@ function timeToMinutes(hhmm) {
   return h * 60 + m;
 }
 
-/**
- * Builds the Official Hours & Reg. Days rows exactly matching image_64cdca.png
- */
-function buildScheduleHeaderRows(schedulePairs) {
-  let html = "";
-  schedulePairs.forEach((pair, index) => {
-    if (index === 0) {
-      html += `
-        <tr>
-          <td style="width: 24%;">Official hours</td>
-          <td style="width: 34%;"><span class="underline-sched">${pair.hours}</span></td>
-          <td style="width: 16%; padding-left: 4px;">Reg. Days</td>
-          <td style="width: 26%;"><span class="underline-sched">${pair.days}</span></td>
-        </tr>`;
-    } else {
-      html += `
-        <tr>
-          <td></td>
-          <td><span class="underline-sched">${pair.hours}</span></td>
-          <td></td>
-          <td><span class="underline-sched">${pair.days}</span></td>
-        </tr>`;
-    }
-  });
-  return html;
-}
-
 function renderSelectedDTR() {
   const viewport = document.getElementById("previewViewport");
   if (!decryptedBiometricMap) return;
@@ -1156,17 +821,19 @@ function renderSelectedDTR() {
   const bioRecord = findBiometricRecord(person);
   const periodText = document.getElementById("periodLabel").value;
   const specialRemarks = parseSpecialRemarks();
-  const printMode = document.getElementById("printModeSelect").value;
 
-  const schedSummary = person.schedulePairs.map(s => `${s.hours} (${s.days})`).join(" | ");
+  document.getElementById("personnelMetaBox").innerHTML = `
+    <strong>${person.dtrName}</strong> (${person.role} — ${person.dept})<br/>
+    <strong>Official Hours:</strong> ${person.officialHours.join(" / ")}<br/>
+    <strong>Reg. Days:</strong> ${person.regDays} &nbsp;|&nbsp;
+    <strong>12:00 / 1:00 Noon Break:</strong> ${person.hasNoonBreak ? "YES (Included)" : "NO (Blank)"}
+  `;
 
   const year = bioRecord ? bioRecord.year : 2026;
   const month = bioRecord ? bioRecord.month : 11;
   const daysInMonth = new Date(year, month, 0).getDate();
 
   let tableRowsHtml = "";
-  let totalUndertimeMinutes = 0;
-  let daysPresentCount = 0;
 
   for (let day = 1; day <= 31; day++) {
     if (day > daysInMonth) {
@@ -1184,7 +851,7 @@ function renderSelectedDTR() {
     }
 
     const dateObj = new Date(year, month - 1, day);
-    const dow = dateObj.getDay(); // 0=Sun, 1=Mon ... 6=Sat
+    const dow = dateObj.getDay();
 
     if (dow === 0 || dow === 6) {
       const dayName = dow === 0 ? "SUNDAY" : "SATURDAY";
@@ -1220,24 +887,13 @@ function renderSelectedDTR() {
     let amDeparture = "";
     let pmArrival = "";
     let pmDeparture = "";
-    let dayUtHours = "";
-    let dayUtMins = "";
-
-    const offStartMin = timeToMinutes(dayRule.start);
-    const offEndMin = timeToMinutes(dayRule.end);
-    let dailyUt = 0;
 
     if (punch.p1) {
-      daysPresentCount++;
       const p1Min = timeToMinutes(punch.p1);
-
-      // Strict Official Time Rule for Arrival (AM Only)
-      if (p1Min !== null && offStartMin !== null && p1Min > offStartMin) {
-        amArrival = dayRule.start;
-        dailyUt += (p1Min - offStartMin);
-      } else {
-        amArrival = punch.p1;
-      }
+      const offStartMin = timeToMinutes(dayRule.start);
+      amArrival = (p1Min !== null && offStartMin !== null && p1Min > offStartMin)
+        ? dayRule.start
+        : punch.p1;
 
       if (person.hasNoonBreak) {
         amDeparture = "12:00";
@@ -1247,19 +903,6 @@ function renderSelectedDTR() {
 
     if (punch.p2) {
       pmDeparture = punch.p2;
-      const p2Min = timeToMinutes(punch.p2);
-      // Early Departure Undertime check against official end time
-      if (p2Min !== null && offEndMin !== null && p2Min < offEndMin) {
-        dailyUt += (offEndMin - p2Min);
-      }
-    }
-
-    if (dailyUt > 0) {
-      totalUndertimeMinutes += dailyUt;
-      const h = Math.floor(dailyUt / 60);
-      const m = dailyUt % 60;
-      dayUtHours = h > 0 ? String(h) : "";
-      dayUtMins = String(m);
     }
 
     tableRowsHtml += `
@@ -1269,21 +912,10 @@ function renderSelectedDTR() {
         <td>${amDeparture}</td>
         <td>${pmArrival}</td>
         <td>${pmDeparture}</td>
-        <td>${dayUtHours}</td>
-        <td>${dayUtMins}</td>
+        <td></td>
+        <td></td>
       </tr>`;
   }
-
-  const totalUtHours = Math.floor(totalUndertimeMinutes / 60);
-  const totalUtRemainderMins = totalUndertimeMinutes % 60;
-
-  // Update metadata panel in dashboard
-  document.getElementById("personnelMetaBox").innerHTML = `
-    <strong>${person.dtrName}</strong> (${person.role} — ${person.dept})<br/>
-    <strong>Schedule:</strong> ${schedSummary}<br/>
-    <strong>12:00 / 1:00 Break:</strong> ${person.hasNoonBreak ? "YES" : "NO"} &nbsp;|&nbsp;
-    <strong>Computed Undertime:</strong> ${totalUtHours} hr(s), ${totalUtRemainderMins} min(s)
-  `;
 
   const singleFormHtml = `
     <div class="cs-form">
@@ -1295,14 +927,29 @@ function renderSelectedDTR() {
 
       <table class="cs-meta-table">
         <tr>
-          <td style="width: 24%;">For the month of</td>
-          <td colspan="3"><span class="underline-period">${periodText}</span></td>
+          <td style="width: 34%;">For the month of</td>
+          <td colspan="2"><span class="underline-val">${periodText}</span></td>
         </tr>
-        ${buildScheduleHeaderRows(person.schedulePairs)}
+        <tr>
+          <td>Official hours</td>
+          <td style="width: 34%; font-weight: bold;">${person.officialHours[0] || ""}</td>
+          <td style="width: 32%;">Reg. Days <span style="font-weight:bold; text-decoration:underline;">${person.regDays}</span></td>
+        </tr>
+        ${person.officialHours[1] ? `
+        <tr>
+          <td></td>
+          <td style="font-weight: bold;">${person.officialHours[1]}</td>
+          <td></td>
+        </tr>` : ""}
+        ${person.officialHours[2] ? `
+        <tr>
+          <td></td>
+          <td style="font-weight: bold;">${person.officialHours[2]}</td>
+          <td></td>
+        </tr>` : ""}
         <tr>
           <td colspan="2">For arrival and departure</td>
-          <td style="padding-left: 4px;">Saturdays</td>
-          <td><span class="underline-sched">AS REQUIRED</span></td>
+          <td>Saturdays <span style="font-weight:bold; text-decoration:underline;">AS REQUIRED</span></td>
         </tr>
       </table>
 
@@ -1327,8 +974,8 @@ function renderSelectedDTR() {
           ${tableRowsHtml}
           <tr class="total-row">
             <td colspan="5" style="text-align:right; padding-right:6px;">TOTAL</td>
-            <td>${totalUtHours > 0 ? totalUtHours : ""}</td>
-            <td>${totalUtRemainderMins}</td>
+            <td></td>
+            <td>0</td>
           </tr>
         </tbody>
       </table>
@@ -1347,63 +994,16 @@ function renderSelectedDTR() {
     </div>
   `;
 
-  const singleBackFormHtml = `
-    <div class="cs-back-form">
-      <div>
-        <div class="back-title">CIVIL SERVICE FORM No. 48 — INSTRUCTIONS &amp; RECORD</div>
-        <div class="back-instructions">
-          <p><strong>1.</strong> Each employee shall record daily on this form the exact time of arrival at and departure from office in the morning and in the afternoon.</p>
-          <p><strong>2.</strong> Entries must be made in ink or generated from the official biometric attendance system and certified on honor by the employee concerned.</p>
-          <p><strong>3.</strong> Undertime and tardiness are computed strictly against the approved official hours of work indicated on the face of this Daily Time Record.</p>
-          <p><strong>4.</strong> Approved leaves of absence, official business, travel orders, holidays, and alternative work arrangements must be properly indicated on the corresponding dates and supported by approved attachments.</p>
-          <p><strong>5.</strong> After the end of the month, this record shall be verified by the immediate supervisor / School Head and submitted to the Administrative / Personnel Unit.</p>
-        </div>
+  const modeEl = document.getElementById("printModeSelect");
+  const printMode = modeEl ? modeEl.value : "BOTH";
 
-        <table class="back-summary-table">
-          <tr>
-            <th colspan="2" style="text-align:center; background:#f8fafc;">MONTHLY ATTENDANCE &amp; UNDERTIME SUMMARY</th>
-          </tr>
-          <tr>
-            <td>Employee Name</td>
-            <td class="val-col">${person.dtrName}</td>
-          </tr>
-          <tr>
-            <td>Department / Classification</td>
-            <td class="val-col">${person.dept} (${person.role})</td>
-          </tr>
-          <tr>
-            <td>Period Covered</td>
-            <td class="val-col">${periodText}</td>
-          </tr>
-          <tr>
-            <td>Days with Biometric Logs</td>
-            <td class="val-col">${daysPresentCount} day(s)</td>
-          </tr>
-          <tr>
-            <td>Total Computed Undertime</td>
-            <td class="val-col">${totalUtHours} hr(s) &amp; ${totalUtRemainderMins} min(s)</td>
-          </tr>
-        </table>
-
-        <div class="back-remarks-box">
-          <div class="back-remarks-title">Supervisor's Remarks / Leave &amp; Travel Notation</div>
-          <div class="ruled-line"></div>
-          <div class="ruled-line"></div>
-          <div class="ruled-line"></div>
-          <div class="ruled-line"></div>
-        </div>
-      </div>
-
-      <div>
-        <div class="sig-line">${person.dtrName}</div>
-        <div class="sig-sub">(Employee Signature)</div>
-        <div class="principal-name">LEILANIE A. ENGALAN</div>
-        <div class="principal-title">Principal II &mdash; Carlos P. Garcia High School (ID: 305347)</div>
-      </div>
+  const backCopyHtml = `
+    <div class="dtr-back-copy">
+      <img src="input_file_2.png" alt="Civil Service Form No. 48 Back Portion — Instructions" />
     </div>
   `;
 
-  let outputHtml = `
+  const frontPageHtml = `
     <div class="dtr-sheet-wrapper">
       <div class="dtr-print-page">
         ${singleFormHtml}
@@ -1412,18 +1012,20 @@ function renderSelectedDTR() {
     </div>
   `;
 
-  if (printMode === "DUPLEX") {
-    outputHtml += `
-      <div class="dtr-sheet-wrapper">
-        <div class="dtr-print-page">
-          ${singleBackFormHtml}
-          ${singleBackFormHtml}
-        </div>
-      </div>
-    `;
-  }
+  const backPageHtml = `
+    <div class="dtr-back-sheet">
+      ${backCopyHtml}
+      ${backCopyHtml}
+    </div>
+  `;
 
-  viewport.innerHTML = outputHtml;
+  if (printMode === "FRONT_ONLY") {
+    viewport.innerHTML = frontPageHtml;
+  } else if (printMode === "BACK_ONLY") {
+    viewport.innerHTML = backPageHtml;
+  } else {
+    viewport.innerHTML = frontPageHtml + backPageHtml;
+  }
 }
 </script>
 </body>
