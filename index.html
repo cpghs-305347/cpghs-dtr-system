@@ -267,7 +267,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 16px;
+      gap: 20px;
       overflow-x: auto;
     }
     .locked-box {
@@ -304,13 +304,12 @@
       font-size: 0.82rem;
     }
 
-    /* ================= HALF-A4 LENGTHWISE FIT & BLACK BORDER ================= */
+    /* ================= FULL A4 PORTRAIT FIT & BLACK BORDER ================= */
     .dtr-sheet-wrapper {
       background: #fff;
       width: 210mm;
-      min-height: 148.5mm;
-      max-height: 297mm;
-      padding: 4mm 5mm;
+      height: 297mm;
+      padding: 8mm 6mm;
       box-shadow: 0 4px 20px rgba(0,0,0,0.14);
       font-family: Arial, Helvetica, sans-serif;
       color: #000;
@@ -319,7 +318,7 @@
     .dtr-print-page {
       background: #fff;
       width: 100%;
-      min-height: 140mm;
+      height: 100%;
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 6mm;
@@ -330,49 +329,49 @@
       width: 100%;
       height: 100%;
       border: 1.5px solid #000;
-      padding: 4mm 5.5mm;
-      font-size: 8.5px;
-      line-height: 1.12;
+      padding: 6mm 5.5mm;
+      font-size: 10px;
+      line-height: 1.25;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       background: #fff;
     }
     .cs-header-num {
-      font-size: 7.6px;
+      font-size: 9px;
       font-style: italic;
-      margin-bottom: 1px;
+      margin-bottom: 2px;
     }
     .cs-title {
       text-align: center;
       font-weight: bold;
-      font-size: 10.6px;
-      letter-spacing: 0.5px;
-      margin-bottom: 4px;
+      font-size: 13.5px;
+      letter-spacing: 0.6px;
+      margin-bottom: 8px;
     }
     .cs-name-box {
       text-align: center;
       font-weight: bold;
-      font-size: 9.8px;
+      font-size: 12px;
       border-bottom: 1px solid #000;
-      padding-bottom: 1.5px;
-      margin: 0 10px 1.5px;
+      padding-bottom: 2px;
+      margin: 0 10px 2px;
       text-transform: uppercase;
     }
     .cs-name-sub {
       text-align: center;
-      font-size: 7.1px;
+      font-size: 8.5px;
       font-style: italic;
-      margin-bottom: 3px;
+      margin-bottom: 6px;
     }
     .cs-meta-table {
       width: 100%;
       border-collapse: collapse;
-      margin-bottom: 3px;
-      font-size: 7.5px;
+      margin-bottom: 6px;
+      font-size: 8.8px;
     }
     .cs-meta-table td {
-      padding: 0.7px 2px;
+      padding: 1.5px 2px;
       vertical-align: bottom;
     }
     .cs-meta-table td.reg-days-right {
@@ -383,7 +382,7 @@
       border-bottom: 1px solid #000;
       font-weight: bold;
       display: inline-block;
-      min-width: 105px;
+      min-width: 120px;
       text-align: center;
     }
 
@@ -395,16 +394,17 @@
     .dtr-grid th, .dtr-grid td {
       border: 1px solid #000;
       text-align: center;
-      height: 10.2px;
+      height: 18px;
       padding: 0 1px;
-      font-size: 7.2px;
+      font-size: 8.4px;
       overflow: hidden;
       white-space: nowrap;
     }
     .dtr-grid th {
       font-weight: bold;
-      font-size: 7.1px;
+      font-size: 8.2px;
       background: #fff;
+      height: 17px;
     }
     .dtr-day-col { width: 8.5%; font-weight: bold; }
     .dtr-time-col { width: 18%; }
@@ -412,7 +412,7 @@
 
     .special-day-cell {
       font-weight: bold;
-      font-size: 6.9px;
+      font-size: 8px;
       letter-spacing: 0.25px;
     }
     .x-cell {
@@ -421,59 +421,59 @@
     }
     .total-row td {
       font-weight: bold;
-      height: 12px;
+      height: 20px;
     }
 
-    /* Extra signature spacing below the DTR */
+    /* Signature spacing below the DTR */
     .certify-text {
-      font-size: 7px;
+      font-size: 8.4px;
       text-align: justify;
-      margin-top: 3px;
-      line-height: 1.14;
-      text-indent: 14px;
+      margin-top: 6px;
+      line-height: 1.25;
+      text-indent: 16px;
     }
     .sig-space {
-      height: 26px;
+      height: 42px;
     }
     .sig-line {
       border-bottom: 1px solid #000;
-      margin: 0 18px 1.5px;
+      margin: 0 16px 2px;
       text-align: center;
       font-weight: bold;
-      font-size: 8.3px;
+      font-size: 10px;
       padding-bottom: 1px;
     }
     .sig-sub {
       text-align: center;
-      font-size: 7px;
+      font-size: 8.5px;
     }
     .verified-label {
-      font-size: 7px;
-      margin-top: 3px;
+      font-size: 8.5px;
+      margin-top: 6px;
     }
     .principal-sig-space {
-      height: 26px;
+      height: 42px;
     }
     .principal-name {
       text-align: center;
       font-weight: bold;
-      font-size: 8.3px;
+      font-size: 10px;
       border-bottom: 1px solid #000;
-      margin-left: 24px;
-      margin-right: 24px;
+      margin-left: 20px;
+      margin-right: 20px;
       padding-bottom: 1px;
     }
     .principal-title {
       text-align: center;
-      font-size: 7.3px;
+      font-size: 8.8px;
       font-style: italic;
     }
 
     .dtr-back-sheet {
       background: #fff;
       width: 210mm;
-      min-height: 148.5mm;
-      padding: 4mm 5mm;
+      height: 297mm;
+      padding: 8mm 6mm;
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 6mm;
@@ -481,11 +481,12 @@
     }
     .dtr-back-copy {
       border: 1.5px solid #000;
-      padding: 4mm;
+      padding: 6mm;
       display: flex;
       align-items: center;
       justify-content: center;
       background: #fff;
+      height: 100%;
     }
     .dtr-back-copy img {
       max-width: 100%;
@@ -493,15 +494,13 @@
       object-fit: contain;
     }
 
-    /* ================= PRINT MEDIA QUERIES (STRICT BORDER-ONLY, NO FOOTNOTES) ================= */
+    /* ================= PRINT MEDIA QUERIES (A4 PORTRAIT, BORDER-ONLY, NO FOOTNOTES) ================= */
     @media print {
       html, body {
         width: 210mm;
-        height: 148.5mm;
         margin: 0 !important;
         padding: 0 !important;
         background: #fff !important;
-        overflow: hidden !important;
       }
       .no-print, footer, .dev-footer, .dashboard-wrapper, .center-modal-backdrop {
         display: none !important;
@@ -515,8 +514,7 @@
         box-shadow: none !important;
         display: block !important;
         width: 210mm !important;
-        height: 148.5mm !important;
-        overflow: hidden !important;
+        gap: 0 !important;
       }
       .preview-container > *:not(.dtr-sheet-wrapper):not(.dtr-back-sheet) {
         display: none !important;
@@ -525,20 +523,21 @@
         box-shadow: none !important;
         border: none !important;
         width: 210mm !important;
-        height: 148.5mm !important;
-        min-height: 0 !important;
-        max-height: 148.5mm !important;
-        padding: 3mm 4mm !important;
+        height: 297mm !important;
+        padding: 7mm 6mm !important;
         margin: 0 !important;
         page-break-inside: avoid !important;
         break-inside: avoid !important;
         overflow: hidden !important;
       }
+      .dtr-sheet-wrapper + .dtr-back-sheet {
+        page-break-before: always !important;
+        break-before: page !important;
+      }
       .dtr-print-page {
         width: 100% !important;
         height: 100% !important;
-        min-height: 0 !important;
-        gap: 4mm !important;
+        gap: 6mm !important;
         box-shadow: none !important;
         padding: 0 !important;
         margin: 0 !important;
@@ -548,11 +547,8 @@
         box-shadow: none !important;
         height: 100% !important;
       }
-      .sig-space, .principal-sig-space {
-        height: 22px !important;
-      }
       @page {
-        size: 210mm 148.5mm;
+        size: A4 portrait;
         margin: 0mm;
       }
     }
@@ -680,7 +676,7 @@
         </select>
       </div>
       <div class="btn-group">
-        <button class="btn-success" onclick="confirmAction('Print Official DTR', 'Open the print preview for Civil Service Form No. 48?', () => window.print())">🖨️ Print Official DTR (Form 48)</button>
+        <button class="btn-success" onclick="confirmAction('Print Official DTR', 'Open the print preview for Civil Service Form No. 48 (A4 Portrait)?', () => window.print())">🖨️ Print Official DTR (Form 48)</button>
         <button class="btn-dark" onclick="confirmAction('Sync to Google Sheets', 'Sync the encrypted dataset and overrides to Google Sheets?', syncToGoogleSheets)">☁️ Sync Encrypted Batch to Sheets</button>
       </div>
     </div>
