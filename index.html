@@ -73,7 +73,7 @@
 
     .grid-controls {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 16px;
       margin-top: 18px;
     }
@@ -104,12 +104,18 @@
       margin-bottom: 4px;
       color: #334155;
     }
-    input[type="text"], input[type="password"], input[type="file"], select {
+    .form-row-inline {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    input[type="text"], input[type="password"], input[type="file"], input[type="time"], select {
       width: 100%;
       padding: 8px 10px;
       border: 1px solid #cbd5e1;
       border-radius: 6px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       background: #fff;
     }
     input:focus, select:focus {
@@ -131,14 +137,17 @@
       padding: 9px 14px;
       font-size: 0.85rem;
       font-weight: 600;
-      transition: background 0.15s;
+      transition: background 0.15s, transform 0.08s;
     }
+    button:active { transform: scale(0.99); }
     .btn-primary { background: #1d4ed8; color: #fff; }
     .btn-primary:hover { background: #1e40af; }
     .btn-success { background: #0f766e; color: #fff; }
     .btn-success:hover { background: #115e59; }
     .btn-dark { background: #0f172a; color: #fff; }
     .btn-dark:hover { background: #334155; }
+    .btn-danger { background: #b91c1c; color: #fff; }
+    .btn-danger:hover { background: #991b1b; }
     .btn-outline { background: #f1f5f9; color: #1e293b; border: 1px solid #cbd5e1; }
     .btn-outline:hover { background: #e2e8f0; }
 
@@ -163,6 +172,71 @@
       line-height: 1.45;
     }
 
+    .override-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+      max-height: 84px;
+      overflow-y: auto;
+    }
+    .override-chip {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 0.74rem;
+      color: #0f172a;
+    }
+
+    /* ================= CENTRAL CONFIRMATION & ACTION MODAL ================= */
+    .center-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 16px;
+    }
+    .center-modal-backdrop.active {
+      display: flex;
+    }
+    .center-modal {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-top: 4px solid var(--primary);
+      border-radius: 12px;
+      width: 100%;
+      max-width: 440px;
+      padding: 22px 24px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25);
+      animation: modalPop 0.16s ease-out;
+    }
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .center-modal h3 {
+      margin: 0 0 8px;
+      font-size: 1.08rem;
+      color: #0f172a;
+    }
+    .center-modal p {
+      margin: 0 0 18px;
+      font-size: 0.9rem;
+      color: #334155;
+      line-height: 1.45;
+    }
+    .center-modal-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
     /* Lock overlay for DTR Preview */
     .preview-container {
       margin-top: 20px;
@@ -170,7 +244,9 @@
       padding: 20px;
       border-radius: 12px;
       display: flex;
-      justify-content: center;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
       overflow-x: auto;
     }
     .locked-box {
@@ -233,30 +309,30 @@
       width: 100%;
       height: 100%;
       border: 1.5px solid #000;
-      padding: 4.5mm 5.5mm;
-      font-size: 8.6px;
-      line-height: 1.14;
+      padding: 4mm 5.5mm;
+      font-size: 8.5px;
+      line-height: 1.12;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       background: #fff;
     }
     .cs-header-num {
-      font-size: 7.8px;
+      font-size: 7.6px;
       font-style: italic;
       margin-bottom: 1px;
     }
     .cs-title {
       text-align: center;
       font-weight: bold;
-      font-size: 10.8px;
+      font-size: 10.6px;
       letter-spacing: 0.5px;
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
     .cs-name-box {
       text-align: center;
       font-weight: bold;
-      font-size: 10px;
+      font-size: 9.8px;
       border-bottom: 1px solid #000;
       padding-bottom: 1.5px;
       margin: 0 10px 1.5px;
@@ -264,19 +340,22 @@
     }
     .cs-name-sub {
       text-align: center;
-      font-size: 7.2px;
+      font-size: 7.1px;
       font-style: italic;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
     .cs-meta-table {
       width: 100%;
       border-collapse: collapse;
-      margin-bottom: 4px;
-      font-size: 7.6px;
+      margin-bottom: 3px;
+      font-size: 7.5px;
     }
     .cs-meta-table td {
-      padding: 0.8px 2px;
+      padding: 0.7px 2px;
       vertical-align: top;
+    }
+    .cs-meta-table td.reg-days-right {
+      text-align: right;
     }
     .underline-val {
       border-bottom: 1px solid #000;
@@ -294,25 +373,25 @@
     .dtr-grid th, .dtr-grid td {
       border: 1px solid #000;
       text-align: center;
-      height: 10.8px;
+      height: 10.2px;
       padding: 0 1px;
-      font-size: 7.5px;
+      font-size: 7.2px;
       overflow: hidden;
       white-space: nowrap;
     }
     .dtr-grid th {
       font-weight: bold;
-      font-size: 7.2px;
+      font-size: 7.1px;
       background: #fff;
     }
-    .dtr-day-col { width: 9%; font-weight: bold; }
-    .dtr-time-col { width: 17.5%; }
-    .dtr-ut-col { width: 10.5%; }
+    .dtr-day-col { width: 8.5%; font-weight: bold; }
+    .dtr-time-col { width: 18%; }
+    .dtr-ut-col { width: 9.75%; }
 
     .special-day-cell {
       font-weight: bold;
-      font-size: 7.1px;
-      letter-spacing: 0.3px;
+      font-size: 6.9px;
+      letter-spacing: 0.25px;
     }
     .x-cell {
       font-weight: bold;
@@ -320,43 +399,43 @@
     }
     .total-row td {
       font-weight: bold;
-      height: 12.5px;
+      height: 12px;
     }
 
-    /* Dedicated signature space below the DTR */
+    /* Extra signature spacing below the DTR */
     .certify-text {
-      font-size: 7.1px;
+      font-size: 7px;
       text-align: justify;
-      margin-top: 4px;
-      line-height: 1.16;
+      margin-top: 3px;
+      line-height: 1.14;
       text-indent: 14px;
     }
     .sig-space {
-      height: 18px; /* Open space for wet/digital signature above line */
+      height: 26px;
     }
     .sig-line {
       border-bottom: 1px solid #000;
       margin: 0 18px 1.5px;
       text-align: center;
       font-weight: bold;
-      font-size: 8.4px;
+      font-size: 8.3px;
       padding-bottom: 1px;
     }
     .sig-sub {
       text-align: center;
-      font-size: 7.1px;
+      font-size: 7px;
     }
     .verified-label {
-      font-size: 7.1px;
-      margin-top: 4px;
+      font-size: 7px;
+      margin-top: 3px;
     }
     .principal-sig-space {
-      height: 18px; /* Open space for Principal signature above line */
+      height: 26px;
     }
     .principal-name {
       text-align: center;
       font-weight: bold;
-      font-size: 8.4px;
+      font-size: 8.3px;
       border-bottom: 1px solid #000;
       margin-left: 24px;
       margin-right: 24px;
@@ -364,7 +443,7 @@
     }
     .principal-title {
       text-align: center;
-      font-size: 7.4px;
+      font-size: 7.3px;
       font-style: italic;
     }
 
@@ -402,7 +481,7 @@
         background: #fff !important;
         overflow: hidden !important;
       }
-      .no-print, footer, .dev-footer, .dashboard-wrapper {
+      .no-print, footer, .dev-footer, .dashboard-wrapper, .center-modal-backdrop {
         display: none !important;
         visibility: hidden !important;
       }
@@ -447,6 +526,9 @@
         box-shadow: none !important;
         height: 100% !important;
       }
+      .sig-space, .principal-sig-space {
+        height: 22px !important;
+      }
       @page {
         size: 210mm 148.5mm;
         margin: 0mm;
@@ -468,7 +550,7 @@
       <div>
         <div class="school-kicker">Carlos P. Garcia High School &bull; School ID: 305347</div>
         <h1>CS Form No. 48 — Biometric DTR Dashboard &amp; Print System</h1>
-        <p>Official Schedule Matched, 4-Digit PIN AES Encryption &amp; Ready-to-Print Civil Service DTR</p>
+        <p>Official Schedule Matched, 12-Hour Departure Format, Leave/Manual Time Editor &amp; 4-Digit PIN Encryption</p>
       </div>
     </div>
     <div>
@@ -493,9 +575,9 @@
         <input type="text" id="gasUrl" placeholder="https://script.google.com/macros/s/.../exec" />
       </div>
       <div class="btn-group">
-        <button class="btn-primary" onclick="processAndEncryptUpload()">Encrypt &amp; Load Biometrics</button>
+        <button class="btn-primary" onclick="confirmAction('Encrypt & Load Biometrics', 'Encrypt and load the uploaded biometric file with your 4-digit PIN?', processAndEncryptUpload)">Encrypt &amp; Load Biometrics</button>
         <button class="btn-outline" onclick="unlockWithPin()">Unlock Stored Data</button>
-        <button class="btn-outline" onclick="fetchFromGoogleSheets()">Pull from Sheets</button>
+        <button class="btn-outline" onclick="confirmAction('Pull from Google Sheets', 'Fetch the encrypted biometric dataset from Google Sheets using your 4-digit PIN?', fetchFromGoogleSheets)">Pull from Sheets</button>
       </div>
     </div>
 
@@ -512,16 +594,53 @@
       </div>
       <div class="form-row">
         <label>Select Teacher or Non-Teaching Personnel</label>
-        <select id="personnelSelect" onchange="renderSelectedDTR()"></select>
+        <select id="personnelSelect" onchange="onPersonnelChanged()"></select>
       </div>
       <div id="personnelMetaBox" class="meta-pill">
         Select a personnel to inspect their official schedule &amp; noon-break rules.
       </div>
     </div>
 
-    <!-- STEP 3: MONTH / HOLIDAY OVERRIDES & PRINT -->
+    <!-- STEP 3: LEAVE & MANUAL TIME EDITOR -->
     <div class="card">
-      <h2>3. Period Remarks &amp; Print Form 48</h2>
+      <h2>3. Leave &amp; Manual Time Editor</h2>
+      <div class="form-row-inline">
+        <div>
+          <label>Day (1–31)</label>
+          <select id="editDaySelect" onchange="loadDayEditorValues()"></select>
+        </div>
+        <div>
+          <label>Day Status / Leave</label>
+          <select id="editStatusSelect" onchange="toggleManualTimeInputs()">
+            <option value="NORMAL">Normal / Biometric</option>
+            <option value="ABSENT">ABSENT</option>
+            <option value="WELLNESS LEAVE">WELLNESS LEAVE</option>
+            <option value="CUSTOM">Manual Arrival / Departure</option>
+          </select>
+        </div>
+      </div>
+      <div id="manualTimeFields" class="form-row-inline">
+        <div>
+          <label>A.M. Arrival</label>
+          <input type="time" id="editAmArrival" />
+        </div>
+        <div>
+          <label>P.M. Departure (12-Hr Print)</label>
+          <input type="time" id="editPmDeparture" />
+        </div>
+      </div>
+      <div class="btn-group">
+        <button class="btn-primary" onclick="confirmAction('Save Day Entry', 'Apply this attendance/leave or manual time override to the selected personnel?', saveDayOverride)">Save Day Override</button>
+        <button class="btn-danger" onclick="confirmAction('Clear Day Override', 'Remove custom status/time override for the selected day?', clearDayOverride)">Clear Day</button>
+      </div>
+      <div id="dayOverridesList" class="override-chips">
+        <span class="override-chip">No custom day overrides for this personnel.</span>
+      </div>
+    </div>
+
+    <!-- STEP 4: MONTH / HOLIDAY OVERRIDES & PRINT -->
+    <div class="card">
+      <h2>4. Period Remarks &amp; Print Form 48</h2>
       <div class="form-row">
         <label>DTR Period Header</label>
         <input type="text" id="periodLabel" value="NOVEMBER  1-30, 2026" onchange="renderSelectedDTR()" />
@@ -539,8 +658,8 @@
         </select>
       </div>
       <div class="btn-group">
-        <button class="btn-success" onclick="window.print()">🖨️ Print Official DTR (Form 48)</button>
-        <button class="btn-dark" onclick="syncToGoogleSheets()">☁️ Sync Encrypted Batch to Sheets</button>
+        <button class="btn-success" onclick="confirmAction('Print Official DTR', 'Open the print preview for Civil Service Form No. 48?', () => window.print())">🖨️ Print Official DTR (Form 48)</button>
+        <button class="btn-dark" onclick="confirmAction('Sync to Google Sheets', 'Sync the encrypted dataset and overrides to Google Sheets?', syncToGoogleSheets)">☁️ Sync Encrypted Batch to Sheets</button>
       </div>
     </div>
   </div>
@@ -551,6 +670,15 @@
   <div class="locked-box no-print" id="lockedNotice">
     <h3>🔒 Encrypted DTR Vault</h3>
     <p>Upload <strong>RAW Biometric Data.xlsx</strong> with a 4-digit PIN or enter your existing 4-digit PIN above to decrypt and view personnel Daily Time Records.</p>
+  </div>
+</div>
+
+<!-- CENTRAL CONFIRMATION / ALERT MODAL -->
+<div id="centerModalBackdrop" class="center-modal-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="centerModalTitle">
+  <div class="center-modal">
+    <h3 id="centerModalTitle">Confirmation</h3>
+    <p id="centerModalMessage"></p>
+    <div id="centerModalActions" class="center-modal-actions"></div>
   </div>
 </div>
 
@@ -618,12 +746,74 @@ const STORAGE_KEY_BLOB = "DTR_ENCRYPTED_BIOMETRIC_BLOB";
 const STORAGE_KEY_HASH = "DTR_ADMIN_PIN_HASH";
 
 let decryptedBiometricMap = null;
+let manualOverridesMap = {}; // { [dtrName]: { [day]: { status, amArrival, pmDeparture } } }
 
 window.addEventListener("DOMContentLoaded", () => {
+  populateDayDropdown();
   populatePersonnelDropdown();
+  toggleManualTimeInputs();
   const savedUrl = localStorage.getItem("DTR_GAS_URL");
   if (savedUrl) document.getElementById("gasUrl").value = savedUrl;
 });
+
+/* ================= CENTRAL MODAL HELPERS ================= */
+function closeCenterModal() {
+  document.getElementById("centerModalBackdrop").classList.remove("active");
+}
+
+function showCenterAlert(title, message, onOk = null) {
+  const backdrop = document.getElementById("centerModalBackdrop");
+  document.getElementById("centerModalTitle").textContent = title;
+  document.getElementById("centerModalMessage").textContent = message;
+  const actions = document.getElementById("centerModalActions");
+  actions.innerHTML = `<button class="btn-primary" id="modalOkBtn">OK</button>`;
+  document.getElementById("modalOkBtn").onclick = () => {
+    closeCenterModal();
+    if (typeof onOk === "function") onOk();
+  };
+  backdrop.classList.add("active");
+}
+
+function confirmAction(title, message, onConfirm) {
+  const backdrop = document.getElementById("centerModalBackdrop");
+  document.getElementById("centerModalTitle").textContent = title;
+  document.getElementById("centerModalMessage").textContent = message;
+  const actions = document.getElementById("centerModalActions");
+  actions.innerHTML = `
+    <button class="btn-outline" id="modalCancelBtn">Cancel</button>
+    <button class="btn-primary" id="modalConfirmBtn">Confirm</button>
+  `;
+  document.getElementById("modalCancelBtn").onclick = closeCenterModal;
+  document.getElementById("modalConfirmBtn").onclick = () => {
+    closeCenterModal();
+    if (typeof onConfirm === "function") onConfirm();
+  };
+  backdrop.classList.add("active");
+}
+
+/* ================= 12-HOUR TIME FORMATTER ================= */
+function formatTo12Hour(hhmm) {
+  if (!hhmm) return "";
+  const match = String(hhmm).trim().match(/^(\d{1,2}):(\d{2})/);
+  if (!match) return String(hhmm);
+  let hours = parseInt(match[1], 10);
+  const minutes = match[2];
+  const period = hours >= 12 ? "PM" : "AM";
+  hours = hours % 12;
+  if (hours === 0) hours = 12;
+  return `${hours}:${minutes} ${period}`;
+}
+
+function populateDayDropdown() {
+  const daySel = document.getElementById("editDaySelect");
+  daySel.innerHTML = "";
+  for (let d = 1; d <= 31; d++) {
+    const opt = document.createElement("option");
+    opt.value = d;
+    opt.textContent = `Day ${d}`;
+    daySel.appendChild(opt);
+  }
+}
 
 function populatePersonnelDropdown() {
   const roleFilter = document.getElementById("roleFilter").value;
@@ -638,13 +828,119 @@ function populatePersonnelDropdown() {
     select.appendChild(opt);
   });
 
+  loadDayEditorValues();
+  renderOverridesList();
   if (decryptedBiometricMap) renderSelectedDTR();
+}
+
+function onPersonnelChanged() {
+  loadDayEditorValues();
+  renderOverridesList();
+  renderSelectedDTR();
+}
+
+function toggleManualTimeInputs() {
+  const status = document.getElementById("editStatusSelect").value;
+  document.getElementById("manualTimeFields").style.display = status === "CUSTOM" ? "grid" : "none";
+}
+
+function loadDayEditorValues() {
+  const personName = document.getElementById("personnelSelect").value;
+  const day = parseInt(document.getElementById("editDaySelect").value, 10);
+  const entry = manualOverridesMap[personName] && manualOverridesMap[personName][day];
+
+  if (entry) {
+    document.getElementById("editStatusSelect").value = entry.status || "NORMAL";
+    document.getElementById("editAmArrival").value = entry.amArrival || "";
+    document.getElementById("editPmDeparture").value = entry.pmDeparture || "";
+  } else {
+    document.getElementById("editStatusSelect").value = "NORMAL";
+    document.getElementById("editAmArrival").value = "";
+    document.getElementById("editPmDeparture").value = "";
+  }
+  toggleManualTimeInputs();
+}
+
+function persistVaultPayload() {
+  const pin = validatePin();
+  if (!pin || !decryptedBiometricMap) return;
+  const payload = {
+    biometrics: decryptedBiometricMap,
+    overrides: manualOverridesMap
+  };
+  const encrypted = CryptoJS.AES.encrypt(JSON.stringify(payload), pin).toString();
+  const pinHash = CryptoJS.SHA256(pin).toString();
+  localStorage.setItem(STORAGE_KEY_BLOB, encrypted);
+  localStorage.setItem(STORAGE_KEY_HASH, pinHash);
+}
+
+function saveDayOverride() {
+  const personName = document.getElementById("personnelSelect").value;
+  const day = parseInt(document.getElementById("editDaySelect").value, 10);
+  const status = document.getElementById("editStatusSelect").value;
+  const amArrival = document.getElementById("editAmArrival").value.trim();
+  const pmDeparture = document.getElementById("editPmDeparture").value.trim();
+
+  if (!manualOverridesMap[personName]) manualOverridesMap[personName] = {};
+
+  if (status === "NORMAL") {
+    delete manualOverridesMap[personName][day];
+  } else {
+    manualOverridesMap[personName][day] = {
+      status,
+      amArrival: status === "CUSTOM" ? amArrival : "",
+      pmDeparture: status === "CUSTOM" ? pmDeparture : ""
+    };
+  }
+
+  persistVaultPayload();
+  renderOverridesList();
+  renderSelectedDTR();
+  showCenterAlert("Saved", `Updated Day ${day} for ${personName}.`);
+}
+
+function clearDayOverride() {
+  const personName = document.getElementById("personnelSelect").value;
+  const day = parseInt(document.getElementById("editDaySelect").value, 10);
+
+  if (manualOverridesMap[personName] && manualOverridesMap[personName][day]) {
+    delete manualOverridesMap[personName][day];
+    persistVaultPayload();
+  }
+  loadDayEditorValues();
+  renderOverridesList();
+  renderSelectedDTR();
+  showCenterAlert("Cleared", `Removed override for Day ${day} (${personName}).`);
+}
+
+function renderOverridesList() {
+  const personName = document.getElementById("personnelSelect").value;
+  const container = document.getElementById("dayOverridesList");
+  const personDays = manualOverridesMap[personName] || {};
+  const keys = Object.keys(personDays).sort((a, b) => Number(a) - Number(b));
+
+  if (keys.length === 0) {
+    container.innerHTML = `<span class="override-chip">No custom day overrides for this personnel.</span>`;
+    return;
+  }
+
+  container.innerHTML = keys.map(d => {
+    const item = personDays[d];
+    let label = item.status;
+    if (item.status === "CUSTOM") {
+      const parts = [];
+      if (item.amArrival) parts.push(`In: ${item.amArrival}`);
+      if (item.pmDeparture) parts.push(`Out: ${formatTo12Hour(item.pmDeparture)}`);
+      label = parts.join(" / ") || "MANUAL";
+    }
+    return `<span class="override-chip"><strong>D${d}:</strong> ${label}</span>`;
+  }).join("");
 }
 
 function validatePin() {
   const pin = document.getElementById("adminPin").value.trim();
   if (!/^\d{4}$/.test(pin)) {
-    alert("Please enter a valid 4-digit numeric PIN (e.g., 1234).");
+    showCenterAlert("Invalid PIN", "Please enter a valid 4-digit numeric PIN (e.g., 1234).");
     return null;
   }
   return pin;
@@ -656,7 +952,7 @@ function processAndEncryptUpload() {
   if (!pin) return;
 
   if (!fileInput.files || !fileInput.files[0]) {
-    alert("Please choose the RAW Biometric Data.xlsx file first.");
+    showCenterAlert("Missing File", "Please choose the RAW Biometric Data.xlsx file first.");
     return;
   }
 
@@ -669,21 +965,16 @@ function processAndEncryptUpload() {
       const rows = XLSX.utils.sheet_to_json(firstSheet, { header: 1, defval: null });
 
       const parsed = parseRawBiometricRows(rows);
-      const jsonStr = JSON.stringify(parsed);
-
-      const encrypted = CryptoJS.AES.encrypt(jsonStr, pin).toString();
-      const pinHash = CryptoJS.SHA256(pin).toString();
-
-      localStorage.setItem(STORAGE_KEY_BLOB, encrypted);
-      localStorage.setItem(STORAGE_KEY_HASH, pinHash);
-
       decryptedBiometricMap = parsed;
+      persistVaultPayload();
+
       setUnlockedState(true);
+      renderOverridesList();
       renderSelectedDTR();
-      alert("Biometric data encrypted with your 4-digit PIN and loaded successfully!");
+      showCenterAlert("Encrypted & Loaded", "Biometric data encrypted with your 4-digit PIN and loaded successfully!");
     } catch (err) {
       console.error(err);
-      alert("Error reading Excel file: " + err.message);
+      showCenterAlert("Upload Error", "Error reading Excel file: " + err.message);
     }
   };
   reader.readAsArrayBuffer(fileInput.files[0]);
@@ -743,18 +1034,27 @@ function unlockWithPin() {
   const storedHash = localStorage.getItem(STORAGE_KEY_HASH);
 
   if (!encrypted || !storedHash) {
-    alert("No encrypted biometric data found locally. Please upload the Excel file or pull from Google Sheets.");
+    showCenterAlert("No Vault Found", "No encrypted biometric data found locally. Please upload the Excel file or pull from Google Sheets.");
     return;
   }
 
   if (CryptoJS.SHA256(pin).toString() !== storedHash) {
-    alert("Incorrect 4-digit PIN. Access denied.");
+    showCenterAlert("Access Denied", "Incorrect 4-digit PIN.");
     return;
   }
 
   const bytes = CryptoJS.AES.decrypt(encrypted, pin);
-  decryptedBiometricMap = JSON.parse(bytes.toString(CryptoJS.enc.Utf8));
+  const parsedVault = JSON.parse(bytes.toString(CryptoJS.enc.Utf8));
+  if (parsedVault && parsedVault.biometrics) {
+    decryptedBiometricMap = parsedVault.biometrics;
+    manualOverridesMap = parsedVault.overrides || {};
+  } else {
+    decryptedBiometricMap = parsedVault;
+  }
+
   setUnlockedState(true);
+  loadDayEditorValues();
+  renderOverridesList();
   renderSelectedDTR();
 }
 
@@ -774,7 +1074,7 @@ async function syncToGoogleSheets() {
   const pin = validatePin();
   const encrypted = localStorage.getItem(STORAGE_KEY_BLOB);
   if (!url || !pin || !encrypted) {
-    alert("Ensure Web App URL, 4-digit PIN, and encrypted biometric data are ready.");
+    showCenterAlert("Missing Details", "Ensure Web App URL, 4-digit PIN, and encrypted biometric data are ready.");
     return;
   }
   localStorage.setItem("DTR_GAS_URL", url);
@@ -789,14 +1089,17 @@ async function syncToGoogleSheets() {
     })
   });
   const json = await res.json();
-  alert(json.success ? "Encrypted DTR dataset synced to Google Sheets!" : ("Error: " + json.error));
+  showCenterAlert(
+    json.success ? "Sync Complete" : "Sync Error",
+    json.success ? "Encrypted DTR dataset synced to Google Sheets!" : ("Error: " + json.error)
+  );
 }
 
 async function fetchFromGoogleSheets() {
   const url = document.getElementById("gasUrl").value.trim();
   const pin = validatePin();
   if (!url || !pin) {
-    alert("Enter your Google Apps Script Web App URL and 4-digit PIN.");
+    showCenterAlert("Missing Details", "Enter your Google Apps Script Web App URL and 4-digit PIN.");
     return;
   }
   localStorage.setItem("DTR_GAS_URL", url);
@@ -810,7 +1113,7 @@ async function fetchFromGoogleSheets() {
   });
   const json = await res.json();
   if (!json.success) {
-    alert("Sync failed: " + json.error);
+    showCenterAlert("Sync Failed", "Sync failed: " + json.error);
     return;
   }
 
@@ -859,6 +1162,7 @@ function renderSelectedDTR() {
   const bioRecord = findBiometricRecord(person);
   const periodText = document.getElementById("periodLabel").value;
   const specialRemarks = parseSpecialRemarks();
+  const personOverrides = manualOverridesMap[person.dtrName] || {};
 
   document.getElementById("personnelMetaBox").innerHTML = `
     <strong>${person.dtrName}</strong> (${person.role} — ${person.dept})<br/>
@@ -905,6 +1209,20 @@ function renderSelectedDTR() {
       continue;
     }
 
+    const dayOverride = personOverrides[day];
+    if (dayOverride && (dayOverride.status === "ABSENT" || dayOverride.status === "WELLNESS LEAVE")) {
+      tableRowsHtml += `
+        <tr>
+          <td class="dtr-day-col">${day}</td>
+          <td></td>
+          <td colspan="2" class="special-day-cell">${dayOverride.status}</td>
+          <td></td>
+          <td></td>
+          <td></td>
+        </tr>`;
+      continue;
+    }
+
     if (specialRemarks[day]) {
       tableRowsHtml += `
         <tr>
@@ -926,21 +1244,31 @@ function renderSelectedDTR() {
     let pmArrival = "";
     let pmDeparture = "";
 
-    if (punch.p1) {
-      const p1Min = timeToMinutes(punch.p1);
+    const rawAmIn = (dayOverride && dayOverride.status === "CUSTOM" && dayOverride.amArrival)
+      ? dayOverride.amArrival
+      : punch.p1;
+
+    const rawPmOut = (dayOverride && dayOverride.status === "CUSTOM" && dayOverride.pmDeparture)
+      ? dayOverride.pmDeparture
+      : punch.p2;
+
+    if (rawAmIn) {
+      const p1Min = timeToMinutes(rawAmIn);
       const offStartMin = timeToMinutes(dayRule.start);
-      amArrival = (p1Min !== null && offStartMin !== null && p1Min > offStartMin)
+      const enforcedStart = (p1Min !== null && offStartMin !== null && p1Min > offStartMin)
         ? dayRule.start
-        : punch.p1;
+        : rawAmIn;
+
+      amArrival = enforcedStart;
 
       if (person.hasNoonBreak) {
-        amDeparture = "12:00";
-        pmArrival = "01:00";
+        amDeparture = formatTo12Hour("12:00");
+        pmArrival = "1:00";
       }
     }
 
-    if (punch.p2) {
-      pmDeparture = punch.p2;
+    if (rawPmOut) {
+      pmDeparture = formatTo12Hour(rawPmOut);
     }
 
     tableRowsHtml += `
@@ -963,6 +1291,7 @@ function renderSelectedDTR() {
     const hVal = person.officialHours[idx] || "";
     const dVal = daysLines[idx] || "";
     const leftCell = idx === 0 ? "Official hours" : "";
+    const isRightAligned = idx > 0 || /THURS|FRI/i.test(dVal);
     const rightCell = dVal
       ? `${idx === 0 ? "Reg. Days " : ""}<span style="font-weight:bold; text-decoration:underline;">${dVal}</span>`
       : "";
@@ -970,7 +1299,7 @@ function renderSelectedDTR() {
       <tr>
         <td>${leftCell}</td>
         <td style="width: 34%; font-weight: bold;">${hVal}</td>
-        <td style="width: 32%;">${rightCell}</td>
+        <td style="width: 32%;" class="${isRightAligned ? "reg-days-right" : ""}">${rightCell}</td>
       </tr>`;
   }
 
@@ -990,7 +1319,7 @@ function renderSelectedDTR() {
         ${scheduleRowsHtml}
         <tr>
           <td colspan="2">For arrival and departure</td>
-          <td>Saturdays <span style="font-weight:bold; text-decoration:underline;">AS REQUIRED</span></td>
+          <td class="reg-days-right">Saturdays <span style="font-weight:bold; text-decoration:underline;">AS REQUIRED</span></td>
         </tr>
       </table>
 
